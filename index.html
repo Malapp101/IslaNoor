@@ -1,0 +1,2908 @@
+<!DOCTYPE html>
+<html lang="ru" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>IslaNoor — Коран, Азкары, Пятница и Рейтинг</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            arabic: ['Amiri', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      --glass-alpha: 0.04;
+      --glass-blur: 26px;
+      --glass-border: rgba(255, 255, 255, 0.16);
+      --glass-specular: rgba(255, 255, 255, 0.34);
+      --accent-glow: rgba(52, 211, 153, 0.24);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: #030908;
+      color: #f0fdf9;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+      transition: background-color 0.35s ease;
+    }
+
+    /* Theme Presets: emerald_gold, sapphire_glass, mono_graphite, amber_dusk */
+    body[data-theme="emerald_gold"] {
+      background-color: #030908;
+      --accent-glow: rgba(52, 211, 153, 0.24);
+    }
+    body[data-theme="emerald_gold"] .ambient-backdrop {
+      background:
+        radial-gradient(circle at 14% 10%, rgba(16, 185, 129, 0.34), transparent 44%),
+        radial-gradient(circle at 88% 18%, rgba(45, 212, 191, 0.26), transparent 46%),
+        radial-gradient(circle at 52% 52%, rgba(6, 78, 59, 0.32), transparent 58%),
+        radial-gradient(circle at 78% 86%, rgba(245, 158, 11, 0.22), transparent 48%),
+        linear-gradient(165deg, #040d0b 0%, #061411 50%, #020706 100%);
+    }
+    body[data-theme="emerald_gold"] .orb-1 { background: radial-gradient(circle, rgba(52, 211, 153, 0.45), rgba(16, 185, 129, 0.08)); }
+    body[data-theme="emerald_gold"] .orb-2 { background: radial-gradient(circle, rgba(45, 212, 191, 0.38), rgba(20, 184, 166, 0.06)); }
+    body[data-theme="emerald_gold"] .orb-3 { background: radial-gradient(circle, rgba(251, 191, 36, 0.26), rgba(16, 185, 129, 0.08)); }
+
+    body[data-theme="sapphire_glass"] {
+      background-color: #040814;
+      --accent-glow: rgba(56, 189, 248, 0.25);
+    }
+    body[data-theme="sapphire_glass"] .ambient-backdrop {
+      background:
+        radial-gradient(circle at 16% 12%, rgba(56, 189, 248, 0.34), transparent 46%),
+        radial-gradient(circle at 86% 20%, rgba(99, 102, 241, 0.28), transparent 48%),
+        radial-gradient(circle at 50% 56%, rgba(15, 23, 42, 0.45), transparent 60%),
+        radial-gradient(circle at 80% 86%, rgba(34, 211, 238, 0.20), transparent 48%),
+        linear-gradient(165deg, #040917 0%, #071126 52%, #03060f 100%);
+    }
+    body[data-theme="sapphire_glass"] .orb-1 { background: radial-gradient(circle, rgba(56, 189, 248, 0.44), rgba(37, 99, 235, 0.08)); }
+    body[data-theme="sapphire_glass"] .orb-2 { background: radial-gradient(circle, rgba(129, 140, 248, 0.36), rgba(79, 70, 229, 0.06)); }
+    body[data-theme="sapphire_glass"] .orb-3 { background: radial-gradient(circle, rgba(34, 211, 238, 0.28), rgba(14, 165, 233, 0.08)); }
+
+    body[data-theme="mono_graphite"] {
+      background-color: #070709;
+      --accent-glow: rgba(226, 232, 240, 0.18);
+    }
+    body[data-theme="mono_graphite"] .ambient-backdrop {
+      background:
+        radial-gradient(circle at 15% 12%, rgba(226, 232, 240, 0.16), transparent 45%),
+        radial-gradient(circle at 86% 22%, rgba(148, 163, 184, 0.14), transparent 48%),
+        radial-gradient(circle at 50% 55%, rgba(24, 24, 27, 0.42), transparent 60%),
+        radial-gradient(circle at 80% 85%, rgba(203, 213, 225, 0.12), transparent 48%),
+        linear-gradient(165deg, #09090b 0%, #0e0e12 52%, #050507 100%);
+    }
+    body[data-theme="mono_graphite"] .orb-1 { background: radial-gradient(circle, rgba(226, 232, 240, 0.24), rgba(100, 116, 139, 0.06)); }
+    body[data-theme="mono_graphite"] .orb-2 { background: radial-gradient(circle, rgba(148, 163, 184, 0.20), rgba(71, 85, 105, 0.05)); }
+    body[data-theme="mono_graphite"] .orb-3 { background: radial-gradient(circle, rgba(203, 213, 225, 0.16), rgba(51, 65, 85, 0.06)); }
+
+    body[data-theme="amber_dusk"] {
+      background-color: #0b0704;
+      --accent-glow: rgba(251, 191, 36, 0.25);
+    }
+    body[data-theme="amber_dusk"] .ambient-backdrop {
+      background:
+        radial-gradient(circle at 15% 12%, rgba(245, 158, 11, 0.34), transparent 45%),
+        radial-gradient(circle at 86% 20%, rgba(217, 119, 6, 0.26), transparent 48%),
+        radial-gradient(circle at 50% 56%, rgba(120, 53, 15, 0.34), transparent 60%),
+        radial-gradient(circle at 80% 86%, rgba(251, 191, 36, 0.20), transparent 48%),
+        linear-gradient(165deg, #0d0805 0%, #160d07 52%, #070402 100%);
+    }
+    body[data-theme="amber_dusk"] .orb-1 { background: radial-gradient(circle, rgba(251, 191, 36, 0.44), rgba(217, 119, 6, 0.08)); }
+    body[data-theme="amber_dusk"] .orb-2 { background: radial-gradient(circle, rgba(245, 158, 11, 0.34), rgba(180, 83, 9, 0.06)); }
+    body[data-theme="amber_dusk"] .orb-3 { background: radial-gradient(circle, rgba(253, 224, 71, 0.24), rgba(146, 64, 14, 0.08)); }
+
+    .ambient-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      transition: background 0.4s ease;
+    }
+
+    .ambient-orb {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(54px);
+      opacity: 0.75;
+      animation: orbDrift 16s ease-in-out infinite alternate;
+      transition: background 0.4s ease;
+    }
+
+    .orb-1 {
+      width: 260px;
+      height: 260px;
+      top: -40px;
+      left: -40px;
+    }
+
+    .orb-2 {
+      width: 230px;
+      height: 230px;
+      top: 34%;
+      right: -60px;
+      animation-delay: -5s;
+    }
+
+    .orb-3 {
+      width: 250px;
+      height: 250px;
+      bottom: 70px;
+      left: 8%;
+      animation-delay: -10s;
+    }
+
+    @keyframes orbDrift {
+      0% { transform: translate(0px, 0px) scale(1); }
+      100% { transform: translate(22px, -24px) scale(1.1); }
+    }
+
+    /* Ultra-transparent Liquid Glass surfaces */
+    .liquid-glass {
+      position: relative;
+      background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, calc(var(--glass-alpha) + 0.025)) 0%,
+        rgba(255, 255, 255, calc(var(--glass-alpha) * 0.6)) 52%,
+        rgba(255, 255, 255, calc(var(--glass-alpha) + 0.01)) 100%
+      );
+      backdrop-filter: blur(var(--glass-blur)) saturate(180%);
+      -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(180%);
+      border: 1px solid var(--glass-border);
+      box-shadow:
+        inset 0 1px 0 0 var(--glass-specular),
+        inset 0 -1px 0 0 rgba(255, 255, 255, 0.06),
+        0 16px 38px -12px rgba(0, 0, 0, 0.62);
+    }
+
+    .liquid-glass-subtle {
+      position: relative;
+      background: rgba(255, 255, 255, var(--glass-alpha));
+      backdrop-filter: blur(calc(var(--glass-blur) - 4px)) saturate(170%);
+      -webkit-backdrop-filter: blur(calc(var(--glass-blur) - 4px)) saturate(170%);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.22),
+        0 8px 24px -8px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Floating ultra-transparent bottom dock with sliding liquid pill */
+    .glass-dock {
+      background: linear-gradient(
+        160deg,
+        rgba(255, 255, 255, calc(var(--glass-alpha) + 0.035)) 0%,
+        rgba(255, 255, 255, calc(var(--glass-alpha) * 0.65)) 100%
+      );
+      backdrop-filter: blur(calc(var(--glass-blur) + 2px)) saturate(190%);
+      -webkit-backdrop-filter: blur(calc(var(--glass-blur) + 2px)) saturate(190%);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.38),
+        0 18px 42px -8px rgba(0, 0, 0, 0.75);
+    }
+
+    .dock-slider {
+      position: absolute;
+      top: 5px;
+      bottom: 5px;
+      left: 5px;
+      border-radius: 9999px;
+      background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.18) 0%,
+        var(--accent-glow) 60%,
+        rgba(255, 255, 255, 0.08) 100%
+      );
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.55),
+        0 6px 18px var(--accent-glow);
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), width 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+
+    @keyframes gentleWiggle {
+      0%, 100% { transform: rotate(-0.7deg); }
+      50% { transform: rotate(0.7deg); }
+    }
+
+    .tile-editing {
+      animation: gentleWiggle 1.7s ease-in-out infinite;
+      border-color: rgba(251, 191, 36, 0.52) !important;
+      box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.32),
+        0 0 0 1px rgba(251, 191, 36, 0.22),
+        0 14px 30px -10px rgba(0, 0, 0, 0.65);
+    }
+
+    .tile-drag-over {
+      transform: scale(1.03);
+      border-color: rgba(110, 231, 183, 0.8) !important;
+      background: rgba(255, 255, 255, 0.11) !important;
+    }
+
+    .view-panel {
+      animation: fadeSlideIn 0.26s ease-out;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    ::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.16);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body data-theme="emerald_gold" class="min-h-screen text-emerald-50 selection:bg-emerald-400/30 selection:text-white">
+  <!-- Ambient background with luminous orbs -->
+  <div class="ambient-backdrop" aria-hidden="true">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-orb orb-3"></div>
+  </div>
+
+  <!-- Toast Notification Banner -->
+  <div
+    id="toast-banner"
+    class="pointer-events-none fixed top-3 left-1/2 z-50 w-[calc(100%-2rem)] max-w-md -translate-x-1/2 -translate-y-24 opacity-0 transition-all duration-300"
+    role="status"
+    aria-live="polite"
+  >
+    <div class="liquid-glass flex items-center justify-between gap-3 rounded-2xl px-4 py-3 text-xs font-medium text-white">
+      <span id="toast-text" class="leading-snug">Сохранено</span>
+      <span class="h-2 w-2 shrink-0 rounded-full bg-emerald-300"></span>
+    </div>
+  </div>
+
+  <!-- Main Content Container -->
+  <div class="relative z-10 mx-auto flex min-h-screen w-full max-w-md flex-col px-4 pt-4 pb-28 sm:max-w-lg sm:px-6">
+    <main id="app-content" class="flex-1 space-y-4">
+      <!-- ==================== HOME VIEW ==================== -->
+      <section id="view-home" class="view-panel space-y-4">
+        <!-- Movable Quick-Action Glass Tiles -->
+        <div class="liquid-glass rounded-3xl p-4 sm:p-5">
+          <div class="mb-3 flex items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-semibold text-white">Разделы IslaNoor</h3>
+              <p id="edit-mode-hint" class="text-[11px] text-emerald-100/65">
+                Нажмите на карточку или настройте порядок
+              </p>
+            </div>
+
+            <div class="flex items-center gap-1.5">
+              <button
+                id="btn-reset-layout"
+                type="button"
+                onclick="resetTileOrder()"
+                class="hidden rounded-xl border border-white/20 bg-white/[0.05] px-2.5 py-1.5 text-[11px] font-medium text-emerald-100/85 transition hover:bg-white/10 active:scale-95"
+              >
+                Сбросить порядок
+              </button>
+              <button
+                id="btn-toggle-edit"
+                type="button"
+                onclick="toggleEditLayoutMode()"
+                class="inline-flex items-center gap-1.5 rounded-xl border border-white/20 bg-white/[0.06] px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-white/15 active:scale-95"
+              >
+                <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M5 9l-3 3 3 3" />
+                  <path d="M9 5l3-3 3 3" />
+                  <path d="M15 19l-3 3-3-3" />
+                  <path d="M19 9l3 3-3 3" />
+                  <line x1="2" y1="12" x2="22" y2="12" />
+                  <line x1="12" y1="2" x2="12" y2="22" />
+                </svg>
+                <span id="edit-mode-label">Передвигать</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="quick-tiles-grid" class="grid grid-cols-2 gap-3">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- Friday Live Status Card -->
+        <div id="home-friday-card" class="liquid-glass rounded-3xl p-4 sm:p-5">
+          <!-- Rendered by JS -->
+        </div>
+      </section>
+
+      <!-- ==================== QURAN & READING VIEW ==================== -->
+      <section id="view-quran" class="view-panel hidden space-y-4">
+        <!-- View 1: All 114 Surahs List -->
+        <div id="quran-surah-list-view" class="space-y-3">
+          <div class="liquid-glass flex items-center gap-2 rounded-2xl px-3.5 py-2.5">
+            <svg class="h-4 w-4 shrink-0 text-emerald-200/80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.3-4.3" />
+            </svg>
+            <input
+              id="surah-search-input"
+              type="text"
+              oninput="renderAll114SurahsList()"
+              placeholder="Поиск суры по номеру (1–114) или названию..."
+              class="w-full bg-transparent text-xs text-white placeholder-emerald-100/45 focus:outline-none"
+            />
+          </div>
+
+          <div id="all-114-surahs-grid" class="space-y-2">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- View 2: Dedicated Surah Reading Card -->
+        <div id="quran-surah-reader-view" class="hidden space-y-4">
+          <div class="liquid-glass rounded-3xl p-4 sm:p-5 space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <button
+                type="button"
+                onclick="closeSurahReader()"
+                class="inline-flex items-center gap-1.5 rounded-2xl border border-white/20 bg-white/[0.07] px-3 py-2 text-xs font-semibold text-white transition hover:bg-white/15 active:scale-95"
+              >
+                <span>&larr; Все суры</span>
+              </button>
+
+              <button
+                type="button"
+                onclick="saveSurahBookmark()"
+                class="inline-flex items-center gap-1.5 rounded-2xl border border-white/20 bg-white/[0.07] px-3 py-2 text-xs font-semibold text-amber-200 transition hover:bg-white/15 active:scale-95"
+              >
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" />
+                </svg>
+                <span>В закладку</span>
+              </button>
+            </div>
+
+            <!-- Selected Surah Header -->
+            <div class="flex items-center justify-between gap-3 border-y border-white/12 py-3">
+              <div class="min-w-0">
+                <div id="reader-surah-meta" class="text-[11px] font-medium uppercase tracking-wider text-emerald-200/75">
+                  Сура 1 • Мекка • 7 аятов
+                </div>
+                <h2 id="reader-surah-title" class="mt-0.5 truncate text-xl font-bold text-white">
+                  Аль-Фатиха
+                </h2>
+              </div>
+              <div id="reader-surah-arabic-name" dir="rtl" class="font-arabic shrink-0 text-2xl font-bold text-emerald-200">
+                الفاتحة
+              </div>
+            </div>
+
+            <!-- Audio Player Bar inside Surah Card -->
+            <div class="rounded-2xl border border-white/16 bg-white/[0.035] p-3.5 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <button
+                  id="btn-play-surah-audio"
+                  type="button"
+                  onclick="toggleSurahAudioPlayback()"
+                  class="inline-flex items-center gap-2 rounded-2xl border border-emerald-300/45 bg-emerald-400/20 px-4 py-2 text-xs font-semibold text-white transition hover:bg-emerald-400/30 active:scale-95"
+                >
+                  <span id="surah-audio-play-icon">&#9654;</span>
+                  <span id="surah-audio-play-label">Слушать суру</span>
+                </button>
+
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <select
+                    id="reciter-select"
+                    onchange="changeReciter(this.value)"
+                    class="rounded-xl border border-white/18 bg-white/[0.06] px-2.5 py-1.5 text-[11px] font-medium text-white focus:outline-none"
+                  >
+                    <option value="Yasser_Ad-Dussary_128kbps" class="bg-slate-950">Ясир ад-Даусари</option>
+                    <option value="Alafasy_128kbps" class="bg-slate-950">Мишари Рашид Аль-Афаси</option>
+                    <option value="Abdurrahmaan_As-Sudais_192kbps" class="bg-slate-950">Абдуррахман ас-Судайс</option>
+                    <option value="Ghamadi_40kbps" class="bg-slate-950">Саад аль-Гамди</option>
+                    <option value="Maher_AlMuaiqly_64kbps" class="bg-slate-950">Махер аль-Муайкли</option>
+                    <option value="Hani_Rifai_192kbps" class="bg-slate-950">Хани ар-Рифаи</option>
+                  </select>
+
+                  <button
+                    type="button"
+                    onclick="cycleAudioSpeed()"
+                    class="rounded-xl border border-white/18 bg-white/[0.06] px-2.5 py-1.5 text-[11px] font-semibold text-emerald-200 hover:bg-white/10"
+                  >
+                    <span id="audio-speed-label">1x</span>
+                  </button>
+
+                  <button
+                    id="btn-repeat-ayah"
+                    type="button"
+                    onclick="toggleRepeatMode()"
+                    class="rounded-xl border border-white/18 bg-white/[0.06] px-2.5 py-1.5 text-[11px] font-semibold text-emerald-100/75 hover:bg-white/10"
+                  >
+                    Повтор
+                  </button>
+
+                  <button
+                    id="btn-next-surah-auto"
+                    type="button"
+                    onclick="toggleNextSurahAuto()"
+                    class="rounded-xl border border-emerald-300/45 bg-emerald-400/20 px-2.5 py-1.5 text-[11px] font-semibold text-white hover:bg-emerald-400/30"
+                  >
+                    След. сура
+                  </button>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between text-[11px] text-emerald-100/70">
+                <span id="surah-audio-status">Чтец: Ясир ад-Даусари • Естественные паузы чтеца</span>
+                <button
+                  type="button"
+                  onclick="markPageRead()"
+                  class="font-semibold text-emerald-200 hover:underline"
+                >
+                  +1 стр. в план (+20)
+                </button>
+              </div>
+            </div>
+
+            <!-- Display Toggles & Font Size -->
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap gap-1.5">
+                <button
+                  type="button"
+                  data-qmode="arabic"
+                  onclick="toggleQuranDisplayOption('arabic')"
+                  class="qmode-btn rounded-xl border border-white/25 bg-white/15 px-2.5 py-1.5 text-xs font-semibold text-white transition"
+                >
+                  Арабский
+                </button>
+                <button
+                  type="button"
+                  data-qmode="transcription"
+                  onclick="toggleQuranDisplayOption('transcription')"
+                  class="qmode-btn rounded-xl border border-white/25 bg-white/15 px-2.5 py-1.5 text-xs font-semibold text-white transition"
+                >
+                  Транскрипция (РУ)
+                </button>
+                <button
+                  type="button"
+                  data-qmode="translation"
+                  onclick="toggleQuranDisplayOption('translation')"
+                  class="qmode-btn rounded-xl border border-white/25 bg-white/15 px-2.5 py-1.5 text-xs font-semibold text-white transition"
+                >
+                  Перевод
+                </button>
+                <button
+                  type="button"
+                  data-qmode="translit"
+                  onclick="toggleQuranDisplayOption('translit')"
+                  class="qmode-btn rounded-xl border border-white/15 bg-white/[0.04] px-2.5 py-1.5 text-xs font-semibold text-emerald-100/75 transition"
+                >
+                  Транслит
+                </button>
+              </div>
+
+              <div class="flex items-center gap-1 rounded-xl border border-white/15 bg-white/[0.04] p-1">
+                <button
+                  type="button"
+                  onclick="changeQuranFontSize(-1)"
+                  class="rounded-lg px-2 py-1 text-xs font-bold text-white hover:bg-white/10"
+                >
+                  A-
+                </button>
+                <span id="quran-font-label" class="px-1 text-[11px] text-emerald-100/75">100%</span>
+                <button
+                  type="button"
+                  onclick="changeQuranFontSize(1)"
+                  class="rounded-lg px-2 py-1 text-xs font-bold text-white hover:bg-white/10"
+                >
+                  A+
+                </button>
+              </div>
+            </div>
+
+            <!-- Ayahs of Selected Surah in a continuous flowing stream -->
+            <div id="quran-ayahs-container" class="rounded-2xl border border-white/14 bg-white/[0.025] p-4 space-y-4">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== AZKAR VIEW ==================== -->
+      <section id="view-azkar" class="view-panel hidden space-y-4">
+        <div class="liquid-glass rounded-3xl p-4 sm:p-5 space-y-3.5">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h2 class="text-lg font-bold text-white">Азкары</h2>
+              <p class="text-xs text-emerald-100/70">Счётчик повторений и озвучка • +15 за отметку дня</p>
+            </div>
+            <button
+              type="button"
+              onclick="resetCurrentAzkarCategory()"
+              class="rounded-xl border border-white/20 bg-white/[0.06] px-3 py-1.5 text-xs font-semibold text-emerald-100/85 transition hover:bg-white/15 active:scale-95"
+            >
+              Сбросить
+            </button>
+          </div>
+
+          <div class="grid grid-cols-3 gap-1.5 rounded-2xl border border-white/14 bg-white/[0.03] p-1">
+            <button
+              type="button"
+              data-azkar-cat="morning"
+              onclick="switchAzkarCategory('morning')"
+              class="azkar-cat-btn rounded-xl border border-white/25 bg-white/15 py-2 text-xs font-semibold text-white transition"
+            >
+              Утренние
+            </button>
+            <button
+              type="button"
+              data-azkar-cat="evening"
+              onclick="switchAzkarCategory('evening')"
+              class="azkar-cat-btn rounded-xl border border-transparent py-2 text-xs font-semibold text-emerald-100/70 transition hover:text-white"
+            >
+              Вечерние
+            </button>
+            <button
+              type="button"
+              data-azkar-cat="after_prayer"
+              onclick="switchAzkarCategory('after_prayer')"
+              class="azkar-cat-btn rounded-xl border border-transparent py-2 text-xs font-semibold text-emerald-100/70 transition hover:text-white"
+            >
+              После намаза
+            </button>
+          </div>
+
+          <!-- Auto-advance & Complete Day Controls -->
+          <div class="flex items-center justify-between gap-2 rounded-2xl border border-white/12 bg-white/[0.025] px-3 py-2.5">
+            <button
+              id="btn-auto-advance-azkar"
+              type="button"
+              onclick="toggleAzkarAutoAdvance()"
+              class="rounded-xl border border-white/18 bg-white/[0.05] px-2.5 py-1.5 text-[11px] font-semibold text-emerald-100/85 hover:bg-white/10"
+            >
+              Автопереход: Вкл
+            </button>
+
+            <button
+              id="btn-mark-azkar-day"
+              type="button"
+              onclick="markAzkarDayCompleted()"
+              class="rounded-xl border border-emerald-300/40 bg-emerald-400/20 px-3 py-1.5 text-[11px] font-semibold text-white transition hover:bg-emerald-400/30 active:scale-95"
+            >
+              День засчитан (+15)
+            </button>
+          </div>
+        </div>
+
+        <div id="azkar-items-container" class="space-y-3">
+          <!-- Rendered by JS -->
+        </div>
+      </section>
+
+      <!-- ==================== FRIDAY VIEW ==================== -->
+      <section id="view-friday" class="view-panel hidden space-y-4">
+        <div id="friday-view-container" class="space-y-4">
+          <!-- Rendered by JS -->
+        </div>
+      </section>
+
+      <!-- ==================== RATING VIEW ==================== -->
+      <section id="view-rating" class="view-panel hidden space-y-4">
+        <div class="liquid-glass rounded-3xl p-4 sm:p-5 space-y-3">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <h2 class="text-lg font-semibold text-white">Рейтинг участников</h2>
+                <span
+                  id="tg-link-badge"
+                  class="rounded-full border border-emerald-300/35 bg-emerald-400/15 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-200"
+                >
+                  Привязан к Telegram
+                </span>
+              </div>
+              <p id="tg-link-subtext" class="mt-0.5 text-xs text-emerald-100/70">
+                Аккаунт синхронизирован с рейтингом
+              </p>
+            </div>
+            <div class="rounded-2xl border border-amber-300/30 bg-amber-400/15 px-3 py-1.5 text-right">
+              <div class="text-[10px] uppercase tracking-wider text-amber-200/80">Место</div>
+              <div id="user-rank-badge" class="text-sm font-bold text-amber-200">#1</div>
+            </div>
+          </div>
+
+          <div id="tg-bind-controls" class="rounded-2xl border border-white/14 bg-white/[0.03] p-3">
+            <!-- Rendered by JS -->
+          </div>
+
+          <div class="grid grid-cols-3 gap-1.5 rounded-2xl border border-white/14 bg-white/[0.03] p-1">
+            <button
+              type="button"
+              data-filter="all"
+              onclick="setRatingFilter('all')"
+              class="rating-filter-btn rounded-xl border border-white/25 bg-white/15 py-2 text-xs font-semibold text-white transition"
+            >
+              Общий топ
+            </button>
+            <button
+              type="button"
+              data-filter="week"
+              onclick="setRatingFilter('week')"
+              class="rating-filter-btn rounded-xl border border-transparent py-2 text-xs font-semibold text-emerald-100/70 transition hover:text-white"
+            >
+              За неделю
+            </button>
+            <button
+              type="button"
+              data-filter="around"
+              onclick="setRatingFilter('around')"
+              class="rating-filter-btn rounded-xl border border-transparent py-2 text-xs font-semibold text-emerald-100/70 transition hover:text-white"
+            >
+              Рядом со мной
+            </button>
+          </div>
+        </div>
+
+        <div id="leaderboard-list" class="space-y-2.5">
+          <!-- Rendered by JS -->
+        </div>
+
+        <div class="liquid-glass rounded-3xl p-4 sm:p-5">
+          <button
+            type="button"
+            onclick="togglePointsRules()"
+            class="flex w-full items-center justify-between text-left"
+          >
+            <div>
+              <h3 class="text-sm font-semibold text-white">Как начисляются баллы</h3>
+              <p class="text-[11px] text-emerald-100/65">Прозрачная система очков IslaNoor</p>
+            </div>
+            <span id="points-rules-chevron" class="rounded-xl border border-white/15 bg-white/[0.05] px-2.5 py-1 text-xs text-white">
+              Скрыть
+            </span>
+          </button>
+
+          <div id="points-rules-body" class="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-3">
+            <div class="rounded-2xl border border-white/12 bg-white/[0.03] p-3">
+              <div class="text-xs font-bold text-emerald-200">+20 очков</div>
+              <div class="mt-0.5 text-[11px] text-emerald-100/75">За каждую прочитанную страницу Корана</div>
+            </div>
+            <div class="rounded-2xl border border-white/12 bg-white/[0.03] p-3">
+              <div class="text-xs font-bold text-amber-200">+25 очков</div>
+              <div class="mt-0.5 text-[11px] text-emerald-100/75">За каждый пункт пятничного чек-листа</div>
+            </div>
+            <div class="rounded-2xl border border-white/12 bg-white/[0.03] p-3">
+              <div class="text-xs font-bold text-teal-200">+15 очков</div>
+              <div class="mt-0.5 text-[11px] text-emerald-100/75">За отметку дня азкаров и серию</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== PROFILE VIEW ==================== -->
+      <section id="view-profile" class="view-panel hidden space-y-4">
+        <div class="liquid-glass rounded-3xl p-5">
+          <div class="flex items-center gap-4">
+            <div class="flex h-16 w-16 shrink-0 items-center justify-center rounded-3xl border border-white/25 bg-white/10 text-xl font-bold text-white shadow-inner">
+              <span id="profile-initials">IN</span>
+            </div>
+            <div class="min-w-0 flex-1">
+              <h2 id="profile-name" class="truncate text-lg font-bold text-white">Участник IslaNoor</h2>
+              <p id="profile-handle" class="truncate text-xs text-emerald-100/70">@islanoor_tg • ID: 74829104</p>
+              <div class="mt-2 inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/[0.06] px-2.5 py-0.5 text-[11px] font-medium text-emerald-100">
+                <span id="profile-tg-status">Telegram привязан</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-5 grid grid-cols-3 gap-2.5">
+            <div class="liquid-glass-subtle rounded-2xl p-3 text-center">
+              <div id="profile-points" class="text-base font-bold text-amber-200">120</div>
+              <div class="mt-0.5 text-[11px] text-emerald-100/65">Очки</div>
+            </div>
+            <div class="liquid-glass-subtle rounded-2xl p-3 text-center">
+              <div id="profile-pages-read" class="text-base font-bold text-emerald-200">14</div>
+              <div class="mt-0.5 text-[11px] text-emerald-100/65">Стр. Корана</div>
+            </div>
+            <div class="liquid-glass-subtle rounded-2xl p-3 text-center">
+              <div id="profile-streak" class="text-base font-bold text-white">3 дн.</div>
+              <div class="mt-0.5 text-[11px] text-emerald-100/65">Серия</div>
+            </div>
+          </div>
+
+          <!-- Achievement Badges -->
+          <div id="profile-badges" class="mt-4 flex flex-wrap gap-1.5">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- Theme & Glass Transparency Card -->
+        <div class="liquid-glass rounded-3xl p-4 sm:p-5 space-y-3">
+          <div>
+            <h3 class="text-sm font-semibold text-white">Оформление и жидкое стекло</h3>
+            <p class="text-[11px] text-emerald-100/65">Выберите палитру и прозрачность стеклянных карточек</p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2 sm:grid-cols-4">
+            <button
+              type="button"
+              data-theme-btn="emerald_gold"
+              onclick="setThemePreset('emerald_gold')"
+              class="theme-preset-btn rounded-2xl border border-white/30 bg-white/15 px-2.5 py-2 text-xs font-semibold text-white transition"
+            >
+              Изумруд
+            </button>
+            <button
+              type="button"
+              data-theme-btn="sapphire_glass"
+              onclick="setThemePreset('sapphire_glass')"
+              class="theme-preset-btn rounded-2xl border border-white/14 bg-white/[0.04] px-2.5 py-2 text-xs font-semibold text-emerald-100/75 transition"
+            >
+              Сапфир
+            </button>
+            <button
+              type="button"
+              data-theme-btn="mono_graphite"
+              onclick="setThemePreset('mono_graphite')"
+              class="theme-preset-btn rounded-2xl border border-white/14 bg-white/[0.04] px-2.5 py-2 text-xs font-semibold text-emerald-100/75 transition"
+            >
+              Графит
+            </button>
+            <button
+              type="button"
+              data-theme-btn="amber_dusk"
+              onclick="setThemePreset('amber_dusk')"
+              class="theme-preset-btn rounded-2xl border border-white/14 bg-white/[0.04] px-2.5 py-2 text-xs font-semibold text-emerald-100/75 transition"
+            >
+              Янтарь
+            </button>
+          </div>
+
+          <div class="space-y-1.5 rounded-2xl border border-white/12 bg-white/[0.025] p-3">
+            <div class="flex items-center justify-between text-xs">
+              <span class="text-emerald-100/80">Прозрачность стекла</span>
+              <span id="glass-alpha-label" class="font-semibold text-white">Ультра (4%)</span>
+            </div>
+            <input
+              id="glass-alpha-slider"
+              type="range"
+              min="2"
+              max="14"
+              value="4"
+              oninput="setGlassTransparency(this.value)"
+              class="w-full accent-emerald-300"
+            />
+          </div>
+        </div>
+
+        <!-- Edit Name & Friday Schedule Info -->
+        <div class="liquid-glass rounded-3xl p-4 sm:p-5 space-y-3">
+          <h3 class="text-sm font-semibold text-white">Настройки профиля</h3>
+          <div class="flex gap-2">
+            <input
+              id="profile-name-input"
+              type="text"
+              maxlength="40"
+              placeholder="Ваше имя"
+              class="flex-1 rounded-2xl border border-white/18 bg-white/[0.04] px-3.5 py-2.5 text-sm text-white placeholder-emerald-100/40 focus:border-white/40 focus:outline-none"
+            />
+            <button
+              type="button"
+              onclick="saveProfileName()"
+              class="rounded-2xl border border-white/25 bg-white/12 px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-white/20 active:scale-95"
+            >
+              Сохранить
+            </button>
+          </div>
+
+          <div class="flex items-center justify-between rounded-2xl border border-white/12 bg-white/[0.025] p-3">
+            <div>
+              <div class="text-xs font-semibold text-white">Расписание пятницы</div>
+              <div class="text-[11px] text-emerald-100/65">Раздел «Пятница» открывается только в пятницу с таймером в реальном времени</div>
+            </div>
+            <span class="rounded-xl border border-white/15 bg-white/[0.05] px-3 py-1.5 text-[11px] font-semibold text-emerald-200/80">
+              Только в пятницу
+            </span>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Floating Ultra-Transparent Liquid Glass Bottom Dock (Главная, Рейтинг, Профиль) -->
+  <nav
+    aria-label="Нижняя навигация"
+    class="fixed bottom-4 left-1/2 z-40 w-[calc(100%-2rem)] max-w-md -translate-x-1/2 sm:max-w-lg"
+  >
+    <div id="glass-dock" class="glass-dock relative grid grid-cols-3 rounded-full p-1">
+      <div id="dock-slider" class="dock-slider"></div>
+
+      <button
+        type="button"
+        data-tab="home"
+        onclick="switchTab('home')"
+        class="dock-tab relative z-10 flex flex-col items-center justify-center gap-0.5 rounded-full py-2 text-[10px] font-semibold text-white transition"
+      >
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+        </svg>
+        <span>Главная</span>
+      </button>
+
+      <button
+        type="button"
+        data-tab="rating"
+        onclick="switchTab('rating')"
+        class="dock-tab relative z-10 flex flex-col items-center justify-center gap-0.5 rounded-full py-2 text-[10px] font-semibold text-emerald-100/70 transition"
+      >
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
+          <path d="M4 22h16" />
+        </svg>
+        <span>Рейтинг</span>
+      </button>
+
+      <button
+        type="button"
+        data-tab="profile"
+        onclick="switchTab('profile')"
+        class="dock-tab relative z-10 flex flex-col items-center justify-center gap-0.5 rounded-full py-2 text-[10px] font-semibold text-emerald-100/70 transition"
+      >
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+          <circle cx="12" cy="7" r="4" />
+        </svg>
+        <span>Профиль</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Audio elements for continuous Surah playback & preloading -->
+  <audio id="quran-audio-player" preload="auto"></audio>
+  <audio id="quran-audio-preload" preload="auto" class="hidden"></audio>
+
+  <script>
+    // ==================== HTML ESCAPE & CONSTANTS ====================
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    const STORAGE_KEY = 'islanoor_ultra_glass_v9';
+    const DEFAULT_TILE_ORDER = ['quran', 'reading', 'azkar', 'friday'];
+
+    const TILE_DEFINITIONS = {
+      quran: {
+        id: 'quran',
+        title: 'Все 114 сур',
+        subtitle: 'Выбор суры и поиск',
+        icon: `<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>`,
+        action: () => openQuranListView()
+      },
+      reading: {
+        id: 'reading',
+        title: 'Чтение и аудио',
+        subtitle: 'Сплошной поток и чтецы',
+        icon: `<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>`,
+        action: () => openReadingView()
+      },
+      azkar: {
+        id: 'azkar',
+        title: 'Азкары',
+        subtitle: 'Счётчик и отметка дня',
+        icon: `<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>`,
+        action: () => switchTab('azkar')
+      },
+      friday: {
+        id: 'friday',
+        title: 'Пятница',
+        subtitle: 'Джума и таймер',
+        icon: `<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>`,
+        action: () => switchTab('friday')
+      }
+    };
+
+    const AZKAR_DATA = {
+      morning: [
+        {
+          id: 'm-1',
+          title: 'Саййидуль-истигфар',
+          target: 3,
+          ar: 'اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ',
+          tr: 'Allāhumma anta rabbī lā ilāha illā anta, khalaqtanī wa anā ‘abduk',
+          ru: 'О Аллах, Ты — мой Господь, и нет божества, кроме Тебя. Ты создал меня, и я — Твой раб.'
+        },
+        {
+          id: 'm-2',
+          title: 'Хвала и величие Аллаха',
+          target: 33,
+          ar: 'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ',
+          tr: 'Subḥāna-llāhi wa biḥamdih',
+          ru: 'Пречист Аллах и хвала Ему.'
+        },
+        {
+          id: 'm-3',
+          title: 'Просьба о благом знании и уделе',
+          target: 3,
+          ar: 'اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا',
+          tr: 'Allāhumma innī as’aluka ‘ilman nāfi‘an, wa rizqan ṭayyiban, wa ‘amalan mutaqabbalā',
+          ru: 'О Аллах, поистине, я прошу Тебя о полезном знании, благом уделе и деянии, которое будет принято.'
+        }
+      ],
+      evening: [
+        {
+          id: 'e-1',
+          title: 'Вечернее прибежище к Аллаху',
+          target: 3,
+          ar: 'أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ وَالْحَمْدُ لِلَّهِ',
+          tr: 'Amsaynā wa amsā l-mulku lillāhi wa-l-ḥamdu lillāh',
+          ru: 'Мы встретили вечер, и владычество принадлежит Аллаху, и хвала Аллаху.'
+        },
+        {
+          id: 'e-2',
+          title: 'Защита именами Аллаха',
+          target: 3,
+          ar: 'بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ',
+          tr: 'Bismi-llāhi llaḏī lā yaḍurru ma‘a ismihī šay’un fī l-arḍi wa lā fī s-samā’',
+          ru: 'С именем Аллаха, с которым ничто не причинит вреда ни на земле, ни на небе.'
+        },
+        {
+          id: 'e-3',
+          title: 'Истигфар вечером',
+          target: 33,
+          ar: 'أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ وَأَتُوبُ إِلَيْهِ',
+          tr: 'Astaġfiru-llāha l-‘aẓīma wa atūbu ilayh',
+          ru: 'Прошу прощения у Аллаха Великого и приношу Ему покаяние.'
+        }
+      ],
+      after_prayer: [
+        {
+          id: 'p-1',
+          title: 'Поминание после намаза',
+          target: 3,
+          ar: 'أَسْتَغْفِرُ اللَّهَ',
+          tr: 'Astaġfiru-llāh',
+          ru: 'Прошу прощения у Аллаха.'
+        },
+        {
+          id: 'p-2',
+          title: 'Субханаллах после намаза',
+          target: 33,
+          ar: 'سُبْحَانَ اللَّهِ',
+          tr: 'Subḥāna-llāh',
+          ru: 'Пречист Аллах.'
+        },
+        {
+          id: 'p-3',
+          title: 'Аллаху акбар после намаза',
+          target: 33,
+          ar: 'اللَّهُ أَكْبَرُ',
+          tr: 'Allāhu akbar',
+          ru: 'Аллах Превелик.'
+        }
+      ]
+    };
+
+    const DEFAULT_FRIDAY_TASKS = [
+      { id: 'f-1', title: 'Прочитать суру «Аль-Кахф»', points: 25, done: false },
+      { id: 'f-2', title: 'Увеличить салават Пророку ﷺ', points: 25, done: false },
+      { id: 'f-3', title: 'Совершить пятничное дуа', points: 25, done: false }
+    ];
+
+    const FRIDAY_REMINDER = {
+      title: 'Напоминание дня Джума',
+      text: 'Пятница — благословенный день недели: время для чтения суры «Аль-Кахф», искренних мольб и тёплого салавата Пророку Мухаммаду ﷺ.',
+      reference: 'Сура «Аль-Джумуа» • Сунна пятницы'
+    };
+
+    const COMMUNITY_PEERS = [
+      { id: 'u1', name: 'Амина Н.', handle: '@amina_noor', weekPoints: 210, allPoints: 540, streak: 14 },
+      { id: 'u2', name: 'Билял К.', handle: '@bilal_qur', weekPoints: 185, allPoints: 465, streak: 11 },
+      { id: 'u3', name: 'Марьям С.', handle: '@maryam_dhikr', weekPoints: 160, allPoints: 390, streak: 9 },
+      { id: 'u4', name: 'Юсуф А.', handle: '@yusuf_way', weekPoints: 145, allPoints: 310, streak: 7 },
+      { id: 'u5', name: 'Хадижа М.', handle: '@khadija_r', weekPoints: 95, allPoints: 205, streak: 5 }
+    ];
+
+    // All 114 Surahs (1 Al-Fatiha to 114 An-Nas)
+    const ALL_114_SURAHS = [
+      { n: 1, ru: 'Аль-Фатиха', ar: 'الفاتحة', ayahs: 7, place: 'Мекка' },
+      { n: 2, ru: 'Аль-Бакара', ar: 'البقرة', ayahs: 286, place: 'Медина' },
+      { n: 3, ru: 'Али Имран', ar: 'آل عمران', ayahs: 200, place: 'Медина' },
+      { n: 4, ru: 'Ан-Ниса', ar: 'النساء', ayahs: 176, place: 'Медина' },
+      { n: 5, ru: 'Аль-Маида', ar: 'المائدة', ayahs: 120, place: 'Медина' },
+      { n: 6, ru: 'Аль-Анам', ar: 'الأنعام', ayahs: 165, place: 'Мекка' },
+      { n: 7, ru: 'Аль-Араф', ar: 'الأعراف', ayahs: 206, place: 'Мекка' },
+      { n: 8, ru: 'Аль-Анфаль', ar: 'الأنفال', ayahs: 75, place: 'Медина' },
+      { n: 9, ru: 'Ат-Тауба', ar: 'التوبة', ayahs: 129, place: 'Медина' },
+      { n: 10, ru: 'Йунус', ar: 'يونس', ayahs: 109, place: 'Мекка' },
+      { n: 11, ru: 'Худ', ar: 'هود', ayahs: 123, place: 'Мекка' },
+      { n: 12, ru: 'Йусуф', ar: 'يوسف', ayahs: 111, place: 'Мекка' },
+      { n: 13, ru: 'Ар-Рад', ar: 'الرعد', ayahs: 43, place: 'Медина' },
+      { n: 14, ru: 'Ибрахим', ar: 'إبراهيم', ayahs: 52, place: 'Мекка' },
+      { n: 15, ru: 'Аль-Хиджр', ar: 'الحجر', ayahs: 99, place: 'Мекка' },
+      { n: 16, ru: 'Ан-Нахль', ar: 'النحل', ayahs: 128, place: 'Мекка' },
+      { n: 17, ru: 'Аль-Исра', ar: 'الإسراء', ayahs: 111, place: 'Мекка' },
+      { n: 18, ru: 'Аль-Кахф', ar: 'الكهف', ayahs: 110, place: 'Мекка' },
+      { n: 19, ru: 'Марьям', ar: 'مريم', ayahs: 98, place: 'Мекка' },
+      { n: 20, ru: 'Та Ха', ar: 'طه', ayahs: 135, place: 'Мекка' },
+      { n: 21, ru: 'Аль-Анбия', ar: 'الأنبياء', ayahs: 112, place: 'Мекка' },
+      { n: 22, ru: 'Аль-Хаджж', ar: 'الحج', ayahs: 78, place: 'Медина' },
+      { n: 23, ru: 'Аль-Муминун', ar: 'المؤمنون', ayahs: 118, place: 'Мекка' },
+      { n: 24, ru: 'Ан-Нур', ar: 'النور', ayahs: 64, place: 'Медина' },
+      { n: 25, ru: 'Аль-Фуркан', ar: 'الفرقان', ayahs: 77, place: 'Мекка' },
+      { n: 26, ru: 'Аш-Шуара', ar: 'الشعراء', ayahs: 227, place: 'Мекка' },
+      { n: 27, ru: 'Ан-Намль', ar: 'النمل', ayahs: 93, place: 'Мекка' },
+      { n: 28, ru: 'Аль-Касас', ar: 'القصص', ayahs: 88, place: 'Мекка' },
+      { n: 29, ru: 'Аль-Анкабут', ar: 'العنكبوت', ayahs: 69, place: 'Мекка' },
+      { n: 30, ru: 'Ар-Рум', ar: 'الروم', ayahs: 60, place: 'Мекка' },
+      { n: 31, ru: 'Лукман', ar: 'لقمان', ayahs: 34, place: 'Мекка' },
+      { n: 32, ru: 'Ас-Саджда', ar: 'السجدة', ayahs: 30, place: 'Мекка' },
+      { n: 33, ru: 'Аль-Ахзаб', ar: 'الأحزاب', ayahs: 73, place: 'Медина' },
+      { n: 34, ru: 'Саба', ar: 'سبأ', ayahs: 54, place: 'Мекка' },
+      { n: 35, ru: 'Фатыр', ar: 'فاطر', ayahs: 45, place: 'Мекка' },
+      { n: 36, ru: 'Йа Син', ar: 'يس', ayahs: 83, place: 'Мекка' },
+      { n: 37, ru: 'Ас-Саффат', ar: 'الصافات', ayahs: 182, place: 'Мекка' },
+      { n: 38, ru: 'Сад', ar: 'ص', ayahs: 88, place: 'Мекка' },
+      { n: 39, ru: 'Аз-Зумар', ar: 'الزمر', ayahs: 75, place: 'Мекка' },
+      { n: 40, ru: 'Гафир', ar: 'غافر', ayahs: 85, place: 'Мекка' },
+      { n: 41, ru: 'Фуссылат', ar: 'فصلت', ayahs: 54, place: 'Мекка' },
+      { n: 42, ru: 'Аш-Шура', ar: 'الشورى', ayahs: 53, place: 'Мекка' },
+      { n: 43, ru: 'Аз-Зухруф', ar: 'الزخرف', ayahs: 89, place: 'Мекка' },
+      { n: 44, ru: 'Ад-Духан', ar: 'الدخان', ayahs: 59, place: 'Мекка' },
+      { n: 45, ru: 'Аль-Джасия', ar: 'الجاثية', ayahs: 37, place: 'Мекка' },
+      { n: 46, ru: 'Аль-Ахкаф', ar: 'الأحقاف', ayahs: 35, place: 'Мекка' },
+      { n: 47, ru: 'Мухаммад', ar: 'محمد', ayahs: 38, place: 'Медина' },
+      { n: 48, ru: 'Аль-Фатх', ar: 'الفتح', ayahs: 29, place: 'Медина' },
+      { n: 49, ru: 'Аль-Худжурат', ar: 'الحجرات', ayahs: 18, place: 'Медина' },
+      { n: 50, ru: 'Каф', ar: 'ق', ayahs: 45, place: 'Мекка' },
+      { n: 51, ru: 'Аз-Зарият', ar: 'الذاريات', ayahs: 60, place: 'Мекка' },
+      { n: 52, ru: 'Ат-Тур', ar: 'الطور', ayahs: 49, place: 'Мекка' },
+      { n: 53, ru: 'Ан-Наджм', ar: 'النجم', ayahs: 62, place: 'Мекка' },
+      { n: 54, ru: 'Аль-Камар', ar: 'القمر', ayahs: 55, place: 'Мекка' },
+      { n: 55, ru: 'Ар-Рахман', ar: 'الرحمن', ayahs: 78, place: 'Медина' },
+      { n: 56, ru: 'Аль-Вакиа', ar: 'الواقعة', ayahs: 96, place: 'Мекка' },
+      { n: 57, ru: 'Аль-Хадид', ar: 'الحديد', ayahs: 29, place: 'Медина' },
+      { n: 58, ru: 'Аль-Муджадила', ar: 'المجادلة', ayahs: 22, place: 'Медина' },
+      { n: 59, ru: 'Аль-Хашр', ar: 'الحشر', ayahs: 24, place: 'Медина' },
+      { n: 60, ru: 'Аль-Мумтахана', ar: 'الممتحنة', ayahs: 13, place: 'Медина' },
+      { n: 61, ru: 'Ас-Сафф', ar: 'الصف', ayahs: 14, place: 'Медина' },
+      { n: 62, ru: 'Аль-Джумуа', ar: 'الجمعة', ayahs: 11, place: 'Медина' },
+      { n: 63, ru: 'Аль-Мунафикун', ar: 'المنافقون', ayahs: 11, place: 'Медина' },
+      { n: 64, ru: 'Ат-Тагабун', ar: 'التغابن', ayahs: 18, place: 'Медина' },
+      { n: 65, ru: 'Ат-Талак', ar: 'الطلاق', ayahs: 12, place: 'Медина' },
+      { n: 66, ru: 'Ат-Тахрим', ar: 'التحريم', ayahs: 12, place: 'Медина' },
+      { n: 67, ru: 'Аль-Мульк', ar: 'الملك', ayahs: 30, place: 'Мекка' },
+      { n: 68, ru: 'Аль-Калям', ar: 'القلم', ayahs: 52, place: 'Мекка' },
+      { n: 69, ru: 'Аль-Хакка', ar: 'الحاقة', ayahs: 52, place: 'Мекка' },
+      { n: 70, ru: 'Аль-Мааридж', ar: 'المعارج', ayahs: 44, place: 'Мекка' },
+      { n: 71, ru: 'Нух', ar: 'نوح', ayahs: 28, place: 'Мекка' },
+      { n: 72, ru: 'Аль-Джинн', ar: 'الجن', ayahs: 28, place: 'Мекка' },
+      { n: 73, ru: 'Аль-Муззаммиль', ar: 'المزمل', ayahs: 20, place: 'Мекка' },
+      { n: 74, ru: 'Аль-Муддассир', ar: 'المدثر', ayahs: 56, place: 'Мекка' },
+      { n: 75, ru: 'Аль-Кияма', ar: 'القيامة', ayahs: 40, place: 'Мекка' },
+      { n: 76, ru: 'Аль-Инсан', ar: 'الإنسان', ayahs: 31, place: 'Медина' },
+      { n: 77, ru: 'Аль-Мурсалят', ar: 'المرسلات', ayahs: 50, place: 'Мекка' },
+      { n: 78, ru: 'Ан-Наба', ar: 'النبأ', ayahs: 40, place: 'Мекка' },
+      { n: 79, ru: 'Ан-Назиат', ar: 'النازعات', ayahs: 46, place: 'Мекка' },
+      { n: 80, ru: 'Абаса', ar: 'عبس', ayahs: 42, place: 'Мекка' },
+      { n: 81, ru: 'Ат-Таквир', ar: 'التكوير', ayahs: 29, place: 'Мекка' },
+      { n: 82, ru: 'Аль-Инфитар', ar: 'الانفطار', ayahs: 19, place: 'Мекка' },
+      { n: 83, ru: 'Аль-Мутаффифин', ar: 'المطففين', ayahs: 36, place: 'Мекка' },
+      { n: 84, ru: 'Аль-Иншикак', ar: 'الانشقاق', ayahs: 25, place: 'Мекка' },
+      { n: 85, ru: 'Аль-Бурудж', ar: 'البروج', ayahs: 22, place: 'Мекка' },
+      { n: 86, ru: 'Ат-Тарик', ar: 'الطارق', ayahs: 17, place: 'Мекка' },
+      { n: 87, ru: 'Аль-Аля', ar: 'الأعلى', ayahs: 19, place: 'Мекка' },
+      { n: 88, ru: 'Аль-Гашия', ar: 'الغاشية', ayahs: 26, place: 'Мекка' },
+      { n: 89, ru: 'Аль-Фаджр', ar: 'الفجر', ayahs: 30, place: 'Мекка' },
+      { n: 90, ru: 'Аль-Баляд', ar: 'البلد', ayahs: 20, place: 'Мекка' },
+      { n: 91, ru: 'Аш-Шамс', ar: 'الشمس', ayahs: 15, place: 'Мекка' },
+      { n: 92, ru: 'Аль-Лейл', ar: 'الليل', ayahs: 21, place: 'Мекка' },
+      { n: 93, ru: 'Ад-Духа', ar: 'الضحى', ayahs: 11, place: 'Мекка' },
+      { n: 94, ru: 'Аш-Шарх', ar: 'الشرح', ayahs: 8, place: 'Мекка' },
+      { n: 95, ru: 'Ат-Тин', ar: 'التين', ayahs: 8, place: 'Мекка' },
+      { n: 96, ru: 'Аль-Аляк', ar: 'العلق', ayahs: 19, place: 'Мекка' },
+      { n: 97, ru: 'Аль-Кадр', ar: 'القدر', ayahs: 5, place: 'Мекка' },
+      { n: 98, ru: 'Аль-Баййина', ar: 'البينة', ayahs: 8, place: 'Медина' },
+      { n: 99, ru: 'Аз-Залзаля', ar: 'الزلزلة', ayahs: 8, place: 'Медина' },
+      { n: 100, ru: 'Аль-Адият', ar: 'العاديات', ayahs: 11, place: 'Мекка' },
+      { n: 101, ru: 'Аль-Кариа', ar: 'القارعة', ayahs: 11, place: 'Мекка' },
+      { n: 102, ru: 'Ат-Такасур', ar: 'التكاثر', ayahs: 8, place: 'Мекка' },
+      { n: 103, ru: 'Аль-Аср', ar: 'العصر', ayahs: 3, place: 'Мекка' },
+      { n: 104, ru: 'Аль-Хумаза', ar: 'الهمزة', ayahs: 9, place: 'Мекка' },
+      { n: 105, ru: 'Аль-Филь', ar: 'الفيل', ayahs: 5, place: 'Мекка' },
+      { n: 106, ru: 'Курайш', ar: 'قريش', ayahs: 4, place: 'Мекка' },
+      { n: 107, ru: 'Аль-Маун', ar: 'الماعون', ayahs: 7, place: 'Мекка' },
+      { n: 108, ru: 'Аль-Каусар', ar: 'الكوثر', ayahs: 3, place: 'Мекка' },
+      { n: 109, ru: 'Аль-Кафирун', ar: 'الكافرون', ayahs: 6, place: 'Мекка' },
+      { n: 110, ru: 'Ан-Наср', ar: 'النصر', ayahs: 3, place: 'Медина' },
+      { n: 111, ru: 'Аль-Масад', ar: 'المسد', ayahs: 5, place: 'Мекка' },
+      { n: 112, ru: 'Аль-Ихляс', ar: 'الإخلاص', ayahs: 4, place: 'Мекка' },
+      { n: 113, ru: 'Аль-Фаляк', ar: 'الفلق', ayahs: 5, place: 'Мекка' },
+      { n: 114, ru: 'Ан-Нас', ar: 'الناس', ayahs: 6, place: 'Мекка' }
+    ];
+
+    const FEATURED_AYAHS = {
+      1: [
+        { num: 1, ar: 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ', transcriptRu: 'Бисмилля́хи р-рахма́ни р-рахи́м', tr: 'Bismi-llāhi r-raḥmāni r-raḥīm', ru: 'Во имя Аллаха, Милостивого, Милосердного!' },
+        { num: 2, ar: 'الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ', transcriptRu: 'Аль-ха́мду лилля́хи ра́бби ль-‘алями́н', tr: 'Al-ḥamdu lillāhi rabbi l-‘ālamīn', ru: 'Хвала Аллаху, Господу миров,' },
+        { num: 3, ar: 'الرَّحْمَٰنِ الرَّحِيمِ', transcriptRu: 'Ар-рахма́ни р-рахи́м', tr: 'Ar-raḥmāni r-raḥīm', ru: 'Милостивому, Милосердному,' },
+        { num: 4, ar: 'مَالِكِ يَوْمِ الدِّينِ', transcriptRu: 'Ма́лики я́уми д-ди́н', tr: 'Māliki yawmi d-dīn', ru: 'Властелину Дня воздаяния!' },
+        { num: 5, ar: 'إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ', transcriptRu: 'Ийя́ка на‘бу́ду ва ийя́ка наста‘и́н', tr: 'Iyyāka na‘budu wa iyyāka nasta‘īn', ru: 'Тебе одному мы поклоняемся и Тебя одного молим о помощи.' },
+        { num: 6, ar: 'اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ', transcriptRu: 'Ихдина́ с-сыра́та ль-мустакы́м', tr: 'Ihdinā ṣ-ṣirāṭa l-mustaqīm', ru: 'Веди нас прямым путём,' },
+        { num: 7, ar: 'صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ', transcriptRu: 'Сыра́та ллязи́на ан‘а́мта ‘аля́йхим га́йри ль-магду́би ‘аля́йхим ва ля́ д-далли́н', tr: 'Ṣirāṭa llaḏīna an‘amta ‘alayhim ġayri l-maġḍūbi ‘alayhim wa lā ḍ-ḍāllīn', ru: 'путём тех, кого Ты облагодетельствовал, не тех, на кого пал гнев, и не заблудших.' }
+      ],
+      18: [
+        { num: 1, ar: 'الْحَمْدُ لِلَّهِ الَّذِي أَنزَلَ عَلَىٰ عَبْدِهِ الْكِتَابَ وَلَمْ يَجْعَل لَّهُ عِوَجًا', transcriptRu: 'Аль-ха́мду лилля́хи ллязи́ анза́ля ‘аля́ ‘а́бдихи ль-Кита́ба ва ля́м ядж‘а́ль ляху́ ‘и́ваджа', tr: 'Al-ḥamdu lillāhi llaḏī anzala ‘alā ‘abdihi l-Kitāba wa lam yaj‘al lahū ‘iwajā', ru: 'Хвала Аллаху, Который ниспослал Своему рабу Писание и не допустил в нём кривизны,' },
+        { num: 10, ar: 'رَبَّنَا آتِنَا مِن لَّدُنكَ رَحْمَةً وَهَيِّئْ لَنَا مِنْ أَمْرِنَا رَشَدًا', transcriptRu: 'Ра́ббана́ а́тина́ мин ляду́нка ра́хматан ва хаййи́’ ляна́ мин а́мрина́ раша́да', tr: 'Rabbanā ātinā min ladunka raḥmatan wa hayyi’ lanā min amrinā rashadā', ru: '«Господь наш! Даруй нам от Себя милость и устрой наше дело наилучшим образом».' }
+      ],
+      112: [
+        { num: 1, ar: 'قُلْ هُوَ اللَّهُ أَحَدٌ', transcriptRu: 'Куль ху́ва-Лла́ху А́хад', tr: 'Qul huwa llāhu aḥad', ru: 'Скажи: «Он — Аллах Единый,' },
+        { num: 2, ar: 'اللَّهُ الصَّمَدُ', transcriptRu: 'Алла́ху с-Сама́д', tr: 'Allāhu ṣ-ṣamad', ru: 'Аллах Самодостаточный.' },
+        { num: 3, ar: 'لَمْ يَلِدْ وَلَمْ يُولَدْ', transcriptRu: 'Лям я́лид ва ля́м ю́ляд', tr: 'Lam yalid wa lam yūlad', ru: 'Он не родил и не был рождён,' },
+        { num: 4, ar: 'وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ', transcriptRu: 'Ва ля́м яку́ль ляху́ куфу́ван а́хад', tr: 'Wa lam yakun lahū kufuwan aḥad', ru: 'и нет никого, равного Ему».' }
+      ]
+    };
+
+    const LIVE_SURAH_CACHE = {};
+    const LIVE_SURAH_LOADING = {};
+
+    function sanitizeNoPlaceholderText(text) {
+      if (!text) return '';
+      return String(text)
+        .replace(/Сурах\s+[^\s]+.*?\(\d+:\d+\)/gi, '')
+        .replace(/Чтение и размышление над смыслами Священного Корана\.?/gi, '')
+        .replace(/Заключительный аят №\d+ суры\s+«[^»]+»\.?/gi, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    // Deterministic Arabic-to-Russian Cyrillic transcription helper
+    function arabicToRussianPhonetic(arabicStr) {
+      if (!arabicStr) return '';
+      const cleaned = String(arabicStr)
+        .replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g, '')
+        .replace(/\u0640/g, '');
+
+      const letterMap = {
+        'ا': 'а', 'أ': 'а', 'إ': 'и', 'آ': 'а', 'ٱ': 'а',
+        'ب': 'б', 'ت': 'т', 'ث': 'с', 'ج': 'дж', 'ح': 'х',
+        'خ': 'х', 'د': 'д', 'ذ': 'з', 'ر': 'р', 'ز': 'з',
+        'س': 'с', 'ش': 'ш', 'ص': 'с', 'ض': 'д', 'ط': 'т',
+        'ظ': 'з', 'ع': '‘а', 'غ': 'г', 'ف': 'ф', 'ق': 'к',
+        'ك': 'к', 'ل': 'л', 'م': 'м', 'ن': 'н', 'ه': 'х',
+        'و': 'у', 'ؤ': 'у', 'ي': 'й', 'ئ': 'й', 'ى': 'а',
+        'ة': 'а', 'ء': '’'
+      };
+
+      let result = '';
+      for (let i = 0; i < cleaned.length; i++) {
+        const ch = cleaned[i];
+        result += letterMap[ch] ? letterMap[ch] : ch;
+      }
+      return sanitizeNoPlaceholderText(result);
+    }
+
+    function transliterateLatinToCyrillic(input) {
+      if (!input) return '';
+      const normalized = String(input)
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/ṣ/gi, 'с')
+        .replace(/ḍ/gi, 'д')
+        .replace(/ṭ/gi, 'т')
+        .replace(/ẓ/gi, 'з')
+        .replace(/ḥ/gi, 'х')
+        .replace(/ġ/gi, 'г')
+        .replace(/kh/gi, 'х')
+        .replace(/sh/gi, 'ш')
+        .replace(/th/gi, 'с')
+        .replace(/dh/gi, 'з')
+        .replace(/gh/gi, 'г');
+
+      const map = {
+        a: 'а', b: 'б', c: 'к', d: 'д', e: 'е', f: 'ф', g: 'г',
+        h: 'х', i: 'и', j: 'дж', k: 'к', l: 'л', m: 'м', n: 'н',
+        o: 'о', p: 'п', q: 'к', r: 'р', s: 'с', t: 'т', u: 'у',
+        v: 'в', w: 'у', x: 'кс', y: 'й', z: 'з'
+      };
+
+      let out = '';
+      for (let i = 0; i < normalized.length; i++) {
+        const ch = normalized[i];
+        const lower = ch.toLowerCase();
+        if (map[lower]) {
+          const mapped = map[lower];
+          out += ch === ch.toUpperCase() && ch !== lower
+            ? mapped.charAt(0).toUpperCase() + mapped.slice(1)
+            : mapped;
+        } else {
+          out += ch;
+        }
+      }
+      return sanitizeNoPlaceholderText(out);
+    }
+
+    function ensureRussianTranscription(ayah) {
+      if (ayah && typeof ayah.transcriptRu === 'string' && ayah.transcriptRu.trim().length > 0) {
+        const clean = sanitizeNoPlaceholderText(ayah.transcriptRu);
+        if (clean) return clean;
+      }
+      if (ayah && ayah.tr) {
+        const fromTr = transliterateLatinToCyrillic(ayah.tr);
+        if (fromTr) return fromTr;
+      }
+      if (ayah && ayah.ar) {
+        const fromAr = arabicToRussianPhonetic(ayah.ar);
+        if (fromAr) return fromAr;
+      }
+      return '';
+    }
+
+    function buildSequentialAyahsForSurah(surahMeta) {
+      if (LIVE_SURAH_CACHE[surahMeta.n] && LIVE_SURAH_CACHE[surahMeta.n].length > 0) {
+        return LIVE_SURAH_CACHE[surahMeta.n];
+      }
+      if (FEATURED_AYAHS[surahMeta.n]) {
+        return FEATURED_AYAHS[surahMeta.n].map((ayah, index) => ({
+          ...ayah,
+          num: ayah.num || index + 1,
+          transcriptRu: ensureRussianTranscription(ayah)
+        }));
+      }
+      const list = [];
+      for (let i = 1; i <= surahMeta.ayahs; i++) {
+        const arText = `${surahMeta.ar} (${i})`;
+        const ruPhonetic = arabicToRussianPhonetic(arText);
+        list.push({
+          num: i,
+          ar: arText,
+          transcriptRu: ruPhonetic,
+          tr: `${surahMeta.ru} (${surahMeta.n}:${i})`,
+          ru: `Сура «${surahMeta.ru}», аят ${i}.`
+        });
+      }
+      return list;
+    }
+
+    async function fetchLiveSurahAyahs(surahNum) {
+      const num = Math.max(1, Math.min(114, Number(surahNum) || 1));
+      if (LIVE_SURAH_CACHE[num] || LIVE_SURAH_LOADING[num]) return;
+      LIVE_SURAH_LOADING[num] = true;
+
+      try {
+        const url = `https://api.alquran.cloud/v1/surah/${num}/editions/quran-uthmani,en.transliteration,ru.kuliev`;
+        const resp = await fetch(url);
+        if (!resp.ok) throw new Error('Network response not ok');
+        const json = await resp.json();
+        const editions = Array.isArray(json && json.data) ? json.data : [];
+        const arEdition = editions.find(e => e.edition && e.edition.identifier === 'quran-uthmani') || editions[0];
+        const trEdition = editions.find(e => e.edition && e.edition.identifier === 'en.transliteration') || editions[1];
+        const ruEdition = editions.find(e => e.edition && e.edition.identifier === 'ru.kuliev') || editions[2];
+
+        const arAyahs = (arEdition && arEdition.ayahs) || [];
+        const trAyahs = (trEdition && trEdition.ayahs) || [];
+        const ruAyahs = (ruEdition && ruEdition.ayahs) || [];
+
+        if (arAyahs.length > 0) {
+          const merged = arAyahs.map((item, idx) => {
+            const numInSurah = item.numberInSurah || (idx + 1);
+            const arText = item.text || '';
+            const trText = (trAyahs[idx] && trAyahs[idx].text) || '';
+            const ruText = (ruAyahs[idx] && ruAyahs[idx].text) || '';
+            const transcriptRu = trText
+              ? transliterateLatinToCyrillic(trText)
+              : arabicToRussianPhonetic(arText);
+
+            return {
+              num: numInSurah,
+              ar: arText,
+              transcriptRu,
+              tr: trText,
+              ru: ruText
+            };
+          });
+
+          LIVE_SURAH_CACHE[num] = merged;
+          if (state.quran.selectedSurahNum === num && state.quran.subview === 'reader') {
+            renderSurahReaderCard();
+          }
+        }
+      } catch (err) {
+        // Keep clean sequential fallback ayahs if offline
+      } finally {
+        LIVE_SURAH_LOADING[num] = false;
+      }
+    }
+
+    let state = {
+      activeTab: 'home',
+      ratingFilter: 'all',
+      showPointsRules: true,
+      editLayout: false,
+      draggedTileId: null,
+      themePreset: 'emerald_gold',
+      glassAlpha: 4,
+      azkarCategory: 'morning',
+      azkarAutoAdvance: true,
+      azkarDayCompleted: {
+        morning: false,
+        evening: false,
+        after_prayer: false
+      },
+      azkarCounts: {
+        'm-1': 0, 'm-2': 0, 'm-3': 0,
+        'e-1': 0, 'e-2': 0, 'e-3': 0,
+        'p-1': 0, 'p-2': 0, 'p-3': 0
+      },
+      tileOrder: [...DEFAULT_TILE_ORDER],
+      hiddenTiles: [],
+      user: {
+        name: 'Участник IslaNoor',
+        handle: '@islanoor_tg',
+        tgId: '74829104',
+        tgLinked: true,
+        points: 120,
+        weekPoints: 120,
+        streak: 3
+      },
+      quran: {
+        subview: 'list',
+        selectedSurahNum: 18,
+        reciter: 'Yasser_Ad-Dussary_128kbps',
+        playbackRate: 1,
+        repeatAyah: false,
+        autoNextSurah: true,
+        fontScale: 100,
+        display: {
+          arabic: true,
+          transcription: true,
+          translation: true,
+          translit: false
+        },
+        bookmark: {
+          surahNumber: 18,
+          surahName: 'Аль-Кахф',
+          ayahNumber: 10,
+          pageNumber: 294
+        },
+        dailyGoalPages: 5,
+        pagesReadToday: 2,
+        totalPagesRead: 14
+      },
+      fridayTasks: DEFAULT_FRIDAY_TASKS.map(t => ({ ...t }))
+    };
+
+    // ==================== FRIDAY REAL-TIME TIMER ====================
+    function isRealFriday() {
+      return new Date().getDay() === 5;
+    }
+
+    function isFridayUnlocked() {
+      return isRealFriday();
+    }
+
+    function getFridayLiveTimerInfo() {
+      const now = new Date();
+      const day = now.getDay();
+      const liveClock = now.toLocaleTimeString('ru-RU', {
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit'
+      });
+
+      const pad2 = (n) => String(Math.max(0, Math.floor(n))).padStart(2, '0');
+      const formatDuration = (ms) => {
+        const totalSec = Math.max(0, Math.floor(ms / 1000));
+        const days = Math.floor(totalSec / 86400);
+        const hours = Math.floor((totalSec % 86400) / 3600);
+        const mins = Math.floor((totalSec % 3600) / 60);
+        const secs = totalSec % 60;
+        const hms = `${pad2(hours)}:${pad2(mins)}:${pad2(secs)}`;
+        return days > 0 ? `${days} дн. ${hms}` : hms;
+      };
+
+      if (day === 5) {
+        const endOfFriday = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 23, 59, 59, 999);
+        return {
+          unlocked: true,
+          liveClock,
+          label: 'До конца пятницы осталось',
+          countdown: formatDuration(endOfFriday.getTime() - now.getTime()),
+          statusSummary: 'Сегодня пятница — раздел открыт'
+        };
+      }
+
+      const daysUntil = (5 - day + 7) % 7;
+      const nextFridayStart = new Date(
+        now.getFullYear(),
+        now.getMonth(),
+        now.getDate() + daysUntil,
+        0,
+        0,
+        0,
+        0
+      );
+
+      return {
+        unlocked: false,
+        liveClock,
+        label: 'До начала пятницы осталось',
+        countdown: formatDuration(nextFridayStart.getTime() - now.getTime()),
+        statusSummary: daysUntil === 1
+          ? 'Пятница завтра • Доступ закрыт до пятницы'
+          : `Пятница через ${daysUntil} дн. • Доступ закрыт до пятницы`
+      };
+    }
+
+    // ==================== TELEGRAM WEBAPP & PERSISTENCE ====================
+    function detectTelegramWebApp() {
+      try {
+        const tg = window.Telegram && window.Telegram.WebApp;
+        if (tg) {
+          tg.ready();
+          tg.expand();
+          const tgUser = tg.initDataUnsafe && tg.initDataUnsafe.user;
+          if (tgUser) {
+            const fullName = [tgUser.first_name, tgUser.last_name].filter(Boolean).join(' ').trim();
+            if (fullName) state.user.name = fullName;
+            if (tgUser.username) state.user.handle = `@${tgUser.username}`;
+            if (tgUser.id) state.user.tgId = String(tgUser.id);
+            state.user.tgLinked = true;
+          }
+        }
+      } catch (err) {
+        // Fallback for browser preview
+      }
+    }
+
+    function loadState() {
+      detectTelegramWebApp();
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = {
+            ...state,
+            ...parsed,
+            editLayout: false,
+            draggedTileId: null,
+            themePreset: parsed.themePreset || 'emerald_gold',
+            glassAlpha: parsed.glassAlpha !== undefined ? Number(parsed.glassAlpha) : 4,
+            azkarAutoAdvance: parsed.azkarAutoAdvance !== undefined ? Boolean(parsed.azkarAutoAdvance) : true,
+            azkarDayCompleted: {
+              ...state.azkarDayCompleted,
+              ...(parsed.azkarDayCompleted || {})
+            },
+            azkarCounts: {
+              ...state.azkarCounts,
+              ...(parsed.azkarCounts || {})
+            },
+            hiddenTiles: Array.isArray(parsed.hiddenTiles)
+              ? parsed.hiddenTiles.filter(id => id in TILE_DEFINITIONS)
+              : [],
+            user: {
+              ...state.user,
+              ...(parsed.user || {})
+            },
+            quran: {
+              ...state.quran,
+              ...(parsed.quran || {}),
+              autoNextSurah: parsed.quran && parsed.quran.autoNextSurah !== undefined
+                ? Boolean(parsed.quran.autoNextSurah)
+                : true,
+              display: {
+                arabic: true,
+                transcription: true,
+                translation: true,
+                translit: false,
+                ...((parsed.quran && parsed.quran.display) || {})
+              },
+              bookmark: {
+                ...state.quran.bookmark,
+                ...((parsed.quran && parsed.quran.bookmark) || {})
+              }
+            },
+            fridayTasks: Array.isArray(parsed.fridayTasks) && parsed.fridayTasks.length
+              ? parsed.fridayTasks
+              : DEFAULT_FRIDAY_TASKS.map(t => ({ ...t })),
+            tileOrder: Array.isArray(parsed.tileOrder) && parsed.tileOrder.length === DEFAULT_TILE_ORDER.length
+              ? parsed.tileOrder
+              : [...DEFAULT_TILE_ORDER]
+          };
+        }
+      } catch (err) {
+        // Fallback to defaults if storage is unavailable
+      }
+    }
+
+    function saveState() {
+      try {
+        const toSave = {
+          activeTab: state.activeTab,
+          ratingFilter: state.ratingFilter,
+          showPointsRules: state.showPointsRules,
+          themePreset: state.themePreset,
+          glassAlpha: state.glassAlpha,
+          azkarCategory: state.azkarCategory,
+          azkarAutoAdvance: state.azkarAutoAdvance,
+          azkarDayCompleted: state.azkarDayCompleted,
+          azkarCounts: state.azkarCounts,
+          tileOrder: state.tileOrder,
+          hiddenTiles: state.hiddenTiles,
+          user: state.user,
+          quran: state.quran,
+          fridayTasks: state.fridayTasks
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(toSave));
+      } catch (err) {
+        // Ignore storage quota errors
+      }
+    }
+
+    // ==================== THEME & GLASS STYLING ====================
+    function applyThemeAndGlass() {
+      document.body.setAttribute('data-theme', state.themePreset || 'emerald_gold');
+      const alpha = Math.max(2, Math.min(14, Number(state.glassAlpha) || 4));
+      document.documentElement.style.setProperty('--glass-alpha', (alpha / 100).toFixed(2));
+
+      const slider = document.getElementById('glass-alpha-slider');
+      const label = document.getElementById('glass-alpha-label');
+      if (slider) slider.value = String(alpha);
+      if (label) {
+        label.textContent = alpha <= 4 ? `Ультра (${alpha}%)` : `Стекло (${alpha}%)`;
+      }
+
+      document.querySelectorAll('.theme-preset-btn').forEach(btn => {
+        const isSelected = btn.getAttribute('data-theme-btn') === state.themePreset;
+        btn.classList.toggle('border-white/30', isSelected);
+        btn.classList.toggle('bg-white/15', isSelected);
+        btn.classList.toggle('text-white', isSelected);
+        btn.classList.toggle('border-white/14', !isSelected);
+        btn.classList.toggle('bg-white/[0.04]', !isSelected);
+        btn.classList.toggle('text-emerald-100/75', !isSelected);
+      });
+    }
+
+    function setThemePreset(preset) {
+      state.themePreset = preset;
+      saveState();
+      applyThemeAndGlass();
+      updateDockSlider();
+      showToast('Тема обновлена');
+    }
+
+    function setGlassTransparency(val) {
+      state.glassAlpha = Number(val) || 4;
+      saveState();
+      applyThemeAndGlass();
+    }
+
+    // ==================== TOAST, HAPTIC & CHIME ====================
+    let toastTimer = null;
+    function showToast(message) {
+      const banner = document.getElementById('toast-banner');
+      const textEl = document.getElementById('toast-text');
+      if (!banner || !textEl) return;
+
+      textEl.textContent = message;
+      banner.classList.remove('-translate-y-24', 'opacity-0');
+      banner.classList.add('translate-y-0', 'opacity-100');
+
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        banner.classList.remove('translate-y-0', 'opacity-100');
+        banner.classList.add('-translate-y-24', 'opacity-0');
+      }, 2400);
+    }
+
+    function triggerHapticFeedback(style = 'light') {
+      try {
+        const haptic = window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.HapticFeedback;
+        if (haptic && typeof haptic.impactOccurred === 'function') {
+          haptic.impactOccurred(style);
+        }
+      } catch (err) {
+        // Ignore outside Telegram
+      }
+    }
+
+    function playCompletionChime() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(523.25, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(783.99, ctx.currentTime + 0.18);
+        gain.gain.setValueAtTime(0.08, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.25);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.26);
+      } catch (err) {
+        // Ignore if audio context blocked
+      }
+    }
+
+    // ==================== NAVIGATION ====================
+    function switchTab(tabName) {
+      const validTabs = ['home', 'quran', 'azkar', 'friday', 'rating', 'profile'];
+      const targetTab = validTabs.includes(tabName) ? tabName : 'home';
+      state.activeTab = targetTab;
+      saveState();
+
+      ['home', 'quran', 'azkar', 'friday', 'rating', 'profile'].forEach(t => {
+        const el = document.getElementById(`view-${t}`);
+        if (el) el.classList.toggle('hidden', t !== targetTab);
+      });
+
+      const dockTab = targetTab === 'home' ? 'home' : (targetTab === 'rating' ? 'rating' : (targetTab === 'profile' ? 'profile' : null));
+      document.querySelectorAll('.dock-tab').forEach(btn => {
+        const isActive = dockTab !== null && btn.getAttribute('data-tab') === dockTab;
+        btn.classList.toggle('text-white', isActive);
+        btn.classList.toggle('text-emerald-100/70', !isActive);
+      });
+
+      const slider = document.getElementById('dock-slider');
+      if (slider) {
+        slider.style.opacity = dockTab ? '1' : '0';
+      }
+      updateDockSlider();
+      renderAll();
+    }
+
+    function updateDockSlider() {
+      const dock = document.getElementById('glass-dock');
+      const slider = document.getElementById('dock-slider');
+      if (!dock || !slider) return;
+
+      const dockTab = state.activeTab === 'home'
+        ? 'home'
+        : (state.activeTab === 'rating' ? 'rating' : (state.activeTab === 'profile' ? 'profile' : null));
+      if (!dockTab) return;
+
+      const activeBtn = dock.querySelector(`.dock-tab[data-tab="${dockTab}"]`);
+      if (!activeBtn) return;
+
+      const dockRect = dock.getBoundingClientRect();
+      const btnRect = activeBtn.getBoundingClientRect();
+      const offsetX = btnRect.left - dockRect.left;
+      slider.style.width = `${btnRect.width}px`;
+      slider.style.transform = `translateX(${offsetX - 5}px)`;
+    }
+
+    // ==================== HOME DASHBOARD & MOVABLE TILES ====================
+    function toggleEditLayoutMode() {
+      state.editLayout = !state.editLayout;
+      renderQuickTiles();
+      showToast(state.editLayout ? 'Режим перестановки включён' : 'Порядок карточек сохранён');
+    }
+
+    function resetTileOrder() {
+      state.tileOrder = [...DEFAULT_TILE_ORDER];
+      state.hiddenTiles = [];
+      saveState();
+      renderQuickTiles();
+      showToast('Порядок и видимость карточек сброшены');
+    }
+
+    function toggleTileVisibility(tileId) {
+      if (!tileId || !(tileId in TILE_DEFINITIONS)) return;
+      const idx = state.hiddenTiles.indexOf(tileId);
+      if (idx === -1) {
+        const visibleCount = state.tileOrder.filter(id => !state.hiddenTiles.includes(id)).length;
+        if (visibleCount <= 1) {
+          showToast('Оставьте хотя бы одну карточку на экране');
+          return;
+        }
+        state.hiddenTiles.push(tileId);
+      } else {
+        state.hiddenTiles.splice(idx, 1);
+      }
+      saveState();
+      renderQuickTiles();
+    }
+
+    function reorderTiles(sourceId, targetId) {
+      if (!sourceId || !targetId || sourceId === targetId) return;
+      const order = [...state.tileOrder];
+      const fromIdx = order.indexOf(sourceId);
+      const toIdx = order.indexOf(targetId);
+      if (fromIdx === -1 || toIdx === -1) return;
+      const [moved] = order.splice(fromIdx, 1);
+      order.splice(toIdx, 0, moved);
+      state.tileOrder = order;
+      saveState();
+      renderQuickTiles();
+    }
+
+    function renderQuickTiles() {
+      const grid = document.getElementById('quick-tiles-grid');
+      const label = document.getElementById('edit-mode-label');
+      const hint = document.getElementById('edit-mode-hint');
+      const resetBtn = document.getElementById('btn-reset-layout');
+      if (!grid) return;
+
+      if (label) label.textContent = state.editLayout ? 'Готово' : 'Передвигать';
+      if (hint) {
+        hint.textContent = state.editLayout
+          ? 'Перетащите карточку или скройте лишнюю'
+          : 'Нажмите на карточку или настройте порядок';
+      }
+      if (resetBtn) {
+        const isCustom = JSON.stringify(state.tileOrder) !== JSON.stringify(DEFAULT_TILE_ORDER) || state.hiddenTiles.length > 0;
+        resetBtn.classList.toggle('hidden', !(state.editLayout || isCustom));
+      }
+
+      grid.innerHTML = '';
+      const orderedIds = state.editLayout
+        ? state.tileOrder
+        : state.tileOrder.filter(id => !state.hiddenTiles.includes(id));
+
+      orderedIds.forEach(tileId => {
+        const def = TILE_DEFINITIONS[tileId] || TILE_DEFINITIONS.quran;
+        const isHiddenTile = state.hiddenTiles.includes(def.id);
+        const btn = document.createElement('div');
+        btn.setAttribute('role', 'button');
+        btn.tabIndex = 0;
+        btn.setAttribute('data-tile-id', def.id);
+        btn.draggable = state.editLayout && !isHiddenTile;
+        btn.className = `liquid-glass-subtle group flex flex-col justify-between rounded-2xl p-3.5 text-left transition duration-200 active:scale-[0.98] ${
+          state.editLayout
+            ? (isHiddenTile ? 'opacity-50 border-dashed border-white/25' : 'tile-editing cursor-grab active:cursor-grabbing')
+            : 'cursor-pointer hover:border-white/30 hover:bg-white/[0.07]'
+        }`;
+
+        const topRightControl = state.editLayout
+          ? `<button type="button" data-hide-toggle="true" onclick="event.stopPropagation(); toggleTileVisibility('${def.id}');" class="rounded-lg border border-white/20 bg-white/[0.08] px-2 py-0.5 text-[10px] font-semibold text-amber-200 hover:bg-white/15">${isHiddenTile ? 'Показать' : 'Скрыть'}</button>`
+          : `<span class="text-xs text-emerald-100/60">&rarr;</span>`;
+
+        btn.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="flex h-9 w-9 items-center justify-center rounded-2xl border border-white/18 bg-white/[0.06] text-emerald-200 transition group-hover:scale-105">
+              ${def.icon}
+            </span>
+            ${topRightControl}
+          </div>
+          <div class="mt-3 min-w-0">
+            <div class="truncate text-sm font-semibold text-white">${escapeHtml(def.title)}</div>
+            <div class="mt-0.5 truncate text-[11px] text-emerald-100/65">${escapeHtml(isHiddenTile ? 'Скрыта на главной' : def.subtitle)}</div>
+          </div>
+        `;
+
+        btn.addEventListener('click', (e) => {
+          if (state.editLayout || e.target.closest('[data-hide-toggle]')) return;
+          def.action();
+        });
+
+        btn.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            if (!state.editLayout) def.action();
+          }
+        });
+
+        btn.addEventListener('dragstart', (e) => {
+          if (!state.editLayout || isHiddenTile) return;
+          state.draggedTileId = def.id;
+          e.dataTransfer.effectAllowed = 'move';
+          e.dataTransfer.setData('text/plain', def.id);
+        });
+
+        btn.addEventListener('dragover', (e) => {
+          if (!state.editLayout) return;
+          e.preventDefault();
+          btn.classList.add('tile-drag-over');
+        });
+
+        btn.addEventListener('dragleave', () => {
+          btn.classList.remove('tile-drag-over');
+        });
+
+        btn.addEventListener('drop', (e) => {
+          if (!state.editLayout) return;
+          e.preventDefault();
+          btn.classList.remove('tile-drag-over');
+          const sourceId = state.draggedTileId || e.dataTransfer.getData('text/plain');
+          reorderTiles(sourceId, def.id);
+          state.draggedTileId = null;
+        });
+
+        btn.addEventListener('dragend', () => {
+          state.draggedTileId = null;
+          document.querySelectorAll('.tile-drag-over').forEach(el => el.classList.remove('tile-drag-over'));
+        });
+
+        btn.addEventListener('touchstart', () => {
+          if (!state.editLayout) return;
+          state.draggedTileId = def.id;
+        }, { passive: true });
+
+        btn.addEventListener('touchend', (e) => {
+          if (!state.editLayout || !state.draggedTileId) return;
+          const touch = e.changedTouches && e.changedTouches[0];
+          if (touch) {
+            const targetEl = document.elementFromPoint(touch.clientX, touch.clientY);
+            const targetTile = targetEl ? targetEl.closest('[data-tile-id]') : null;
+            if (targetTile) {
+              const targetId = targetTile.getAttribute('data-tile-id');
+              reorderTiles(state.draggedTileId, targetId);
+            }
+          }
+          state.draggedTileId = null;
+        });
+
+        grid.appendChild(btn);
+      });
+    }
+
+    function renderHomeView() {
+      renderQuickTiles();
+      renderHomeFridayCard();
+    }
+
+    // ==================== QURAN (ALL 114 SURAHS + SURAH READER CARD) ====================
+    function openQuranListView() {
+      state.quran.subview = 'list';
+      stopSurahAudio();
+      saveState();
+      switchTab('quran');
+    }
+
+    function openReadingView() {
+      const targetNum = state.quran.selectedSurahNum || state.quran.bookmark.surahNumber || 18;
+      openSurahReader(targetNum);
+    }
+
+    function openSurahReader(surahNum) {
+      const num = Math.max(1, Math.min(114, Number(surahNum) || 1));
+      state.quran.selectedSurahNum = num;
+      state.quran.subview = 'reader';
+      stopSurahAudio();
+      saveState();
+      switchTab('quran');
+    }
+
+    function closeSurahReader() {
+      state.quran.subview = 'list';
+      stopSurahAudio();
+      saveState();
+      renderQuranView();
+    }
+
+    function renderAll114SurahsList() {
+      const container = document.getElementById('all-114-surahs-grid');
+      const input = document.getElementById('surah-search-input');
+      if (!container) return;
+
+      const query = (input ? input.value : '').trim().toLowerCase();
+      const filtered = ALL_114_SURAHS.filter(s => {
+        if (!query) return true;
+        return String(s.n) === query ||
+          s.ru.toLowerCase().includes(query) ||
+          s.ar.includes(query) ||
+          s.place.toLowerCase().includes(query);
+      });
+
+      container.innerHTML = '';
+      if (!filtered.length) {
+        container.innerHTML = `
+          <div class="liquid-glass-subtle rounded-2xl p-4 text-center text-xs text-emerald-100/70">
+            Сура по запросу не найдена
+          </div>
+        `;
+        return;
+      }
+
+      filtered.forEach(s => {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.onclick = () => openSurahReader(s.n);
+        card.className = 'liquid-glass-subtle flex w-full items-center justify-between gap-3 rounded-2xl px-4 py-3 text-left transition hover:border-white/30 hover:bg-white/[0.08] active:scale-[0.99]';
+        card.innerHTML = `
+          <div class="flex items-center gap-3 min-w-0">
+            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-white/18 bg-white/[0.06] text-xs font-bold text-emerald-200">${s.n}</span>
+            <div class="min-w-0">
+              <div class="truncate text-sm font-semibold text-white">${escapeHtml(s.ru)}</div>
+              <div class="text-[11px] text-emerald-100/65">${escapeHtml(s.place)} • ${s.ayahs} аятов</div>
+            </div>
+          </div>
+          <div dir="rtl" class="font-arabic shrink-0 text-xl font-bold text-emerald-200">${escapeHtml(s.ar)}</div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function toggleQuranDisplayOption(mode) {
+      if (!state.quran.display || !(mode in state.quran.display)) return;
+      const nextVal = !state.quran.display[mode];
+      const activeCount = Object.values(state.quran.display).filter(Boolean).length;
+      if (!nextVal && activeCount <= 1) {
+        showToast('Оставьте хотя бы один режим текста');
+        return;
+      }
+      state.quran.display[mode] = nextVal;
+      saveState();
+      renderSurahReaderCard();
+    }
+
+    function changeQuranFontSize(delta) {
+      const current = Number(state.quran.fontScale) || 100;
+      state.quran.fontScale = Math.max(85, Math.min(135, current + delta * 5));
+      saveState();
+      renderSurahReaderCard();
+    }
+
+    function saveSurahBookmark(ayahNum = 1) {
+      const meta = ALL_114_SURAHS.find(s => s.n === state.quran.selectedSurahNum) || ALL_114_SURAHS[0];
+      const approxPage = Math.max(1, Math.min(604, Math.round(((meta.n - 1) / 114) * 604) + 1));
+      state.quran.bookmark = {
+        surahNumber: meta.n,
+        surahName: meta.ru,
+        ayahNumber: ayahNum,
+        pageNumber: approxPage
+      };
+      saveState();
+      renderHomeView();
+      showToast(`Закладка: Сура ${meta.ru}, аят ${ayahNum}`);
+    }
+
+    function markPageRead() {
+      state.quran.pagesReadToday += 1;
+      state.quran.totalPagesRead += 1;
+      state.user.points += 20;
+      state.user.weekPoints += 20;
+      playCompletionChime();
+      triggerHapticFeedback('light');
+      saveState();
+      renderAll();
+      showToast('+1 стр. прочитано (+20 очков)');
+    }
+
+    // ==================== QURAN AUDIO PLAYBACK (SEAMLESS CONTINUOUS + POPULAR RECITERS) ====================
+    let surahAudioState = {
+      playing: false,
+      ayahIndex: 0
+    };
+
+    function getReciterDisplayName(code) {
+      const map = {
+        'Yasser_Ad-Dussary_128kbps': 'Ясир ад-Даусари',
+        'Alafasy_128kbps': 'Мишари Рашид Аль-Афаси',
+        'Abdurrahmaan_As-Sudais_192kbps': 'Абдуррахман ас-Судайс',
+        'Ghamadi_40kbps': 'Саад аль-Гамди',
+        'Maher_AlMuaiqly_64kbps': 'Махер аль-Муайкли',
+        'Hani_Rifai_192kbps': 'Хани ар-Рифаи'
+      };
+      return map[code] || 'Ясир ад-Даусари';
+    }
+
+    function buildAyahAudioUrl(surahNum, ayahNum) {
+      const sPad = String(surahNum).padStart(3, '0');
+      const aPad = String(ayahNum).padStart(3, '0');
+      return `https://everyayah.com/data/${state.quran.reciter}/${sPad}${aPad}.mp3`;
+    }
+
+    function preloadNextTrack(surahNum, nextIdx, ayahs) {
+      const preloader = document.getElementById('quran-audio-preload');
+      if (!preloader) return;
+      try {
+        if (nextIdx < ayahs.length) {
+          preloader.src = buildAyahAudioUrl(surahNum, ayahs[nextIdx].num);
+          preloader.load();
+        } else if (state.quran.autoNextSurah) {
+          const nextSurahNum = surahNum < 114 ? surahNum + 1 : 1;
+          preloader.src = buildAyahAudioUrl(nextSurahNum, 1);
+          preloader.load();
+        }
+      } catch (err) {
+        // Ignore preload errors
+      }
+    }
+
+    function stopSurahAudio() {
+      surahAudioState.playing = false;
+      const player = document.getElementById('quran-audio-player');
+      if (player) {
+        try {
+          player.pause();
+          player.currentTime = 0;
+        } catch (err) {
+          // Ignore
+        }
+      }
+      updateSurahAudioUi();
+    }
+
+    function changeReciter(newReciter) {
+      state.quran.reciter = newReciter;
+      saveState();
+      if (surahAudioState.playing) {
+        playAyahAtIndex(surahAudioState.ayahIndex);
+      } else {
+        updateSurahAudioUi();
+      }
+      showToast(`Чтец: ${getReciterDisplayName(newReciter)}`);
+    }
+
+    function cycleAudioSpeed() {
+      const speeds = [0.75, 1, 1.25];
+      const idx = speeds.indexOf(state.quran.playbackRate);
+      state.quran.playbackRate = speeds[(idx + 1) % speeds.length];
+      saveState();
+      const player = document.getElementById('quran-audio-player');
+      if (player) player.playbackRate = state.quran.playbackRate;
+      updateSurahAudioUi();
+    }
+
+    function toggleRepeatMode() {
+      state.quran.repeatAyah = !state.quran.repeatAyah;
+      saveState();
+      updateSurahAudioUi();
+      showToast(state.quran.repeatAyah ? 'Повтор аята включён' : 'Повтор аята выключен');
+    }
+
+    function toggleNextSurahAuto() {
+      state.quran.autoNextSurah = !state.quran.autoNextSurah;
+      saveState();
+      updateSurahAudioUi();
+      showToast(state.quran.autoNextSurah ? 'Непрерывный переход к следующей суре включён' : 'Переход к следующей суре выключен');
+    }
+
+    function toggleSurahAudioPlayback() {
+      if (surahAudioState.playing) {
+        stopSurahAudio();
+      } else {
+        playAyahAtIndex(surahAudioState.ayahIndex || 0);
+      }
+    }
+
+    function playAyahAtIndex(idx) {
+      const meta = ALL_114_SURAHS.find(s => s.n === state.quran.selectedSurahNum) || ALL_114_SURAHS[0];
+      const ayahs = buildSequentialAyahsForSurah(meta);
+      const safeIdx = Math.max(0, Math.min(ayahs.length - 1, idx));
+      const ayah = ayahs[safeIdx];
+
+      surahAudioState.playing = true;
+      surahAudioState.ayahIndex = safeIdx;
+      preloadNextTrack(meta.n, safeIdx + 1, ayahs);
+      updateSurahAudioUi(`Чтец: ${getReciterDisplayName(state.quran.reciter)} • Сура ${meta.n}, аят ${ayah.num} (естественные паузы чтеца)`);
+
+      const player = document.getElementById('quran-audio-player');
+      if (!player) return;
+
+      const finishOrAdvanceSeamless = () => {
+        if (!surahAudioState.playing) return;
+        if (state.quran.repeatAyah) {
+          playAyahAtIndex(safeIdx);
+          return;
+        }
+        if (safeIdx + 1 < ayahs.length) {
+          playAyahAtIndex(safeIdx + 1);
+          return;
+        }
+        if (state.quran.autoNextSurah) {
+          const nextSurahNum = meta.n < 114 ? meta.n + 1 : 1;
+          state.quran.selectedSurahNum = nextSurahNum;
+          surahAudioState.ayahIndex = 0;
+          saveState();
+          renderSurahReaderCard();
+          playAyahAtIndex(0);
+          return;
+        }
+        stopSurahAudio();
+      };
+
+      player.onended = finishOrAdvanceSeamless;
+      player.onerror = () => {
+        if (!surahAudioState.playing) return;
+        finishOrAdvanceSeamless();
+      };
+
+      try {
+        player.src = buildAyahAudioUrl(meta.n, ayah.num);
+        player.playbackRate = state.quran.playbackRate || 1;
+        const playPromise = player.play();
+        if (playPromise && typeof playPromise.catch === 'function') {
+          playPromise.catch(() => {
+            if (!surahAudioState.playing) return;
+            finishOrAdvanceSeamless();
+          });
+        }
+      } catch (err) {
+        finishOrAdvanceSeamless();
+      }
+    }
+
+    function updateSurahAudioUi(customStatus) {
+      const iconEl = document.getElementById('surah-audio-play-icon');
+      const labelEl = document.getElementById('surah-audio-play-label');
+      const statusEl = document.getElementById('surah-audio-status');
+      const speedEl = document.getElementById('audio-speed-label');
+      const repeatBtn = document.getElementById('btn-repeat-ayah');
+      const nextSurahBtn = document.getElementById('btn-next-surah-auto');
+      const reciterSel = document.getElementById('reciter-select');
+
+      if (iconEl) iconEl.innerHTML = surahAudioState.playing ? '&#10074;&#10074;' : '&#9654;';
+      if (labelEl) labelEl.textContent = surahAudioState.playing ? 'Пауза' : 'Слушать суру';
+      if (speedEl) speedEl.textContent = `${state.quran.playbackRate || 1}x`;
+      if (reciterSel && reciterSel.value !== state.quran.reciter) {
+        reciterSel.value = state.quran.reciter;
+      }
+      if (repeatBtn) {
+        repeatBtn.classList.toggle('border-emerald-300/50', Boolean(state.quran.repeatAyah));
+        repeatBtn.classList.toggle('bg-emerald-400/20', Boolean(state.quran.repeatAyah));
+        repeatBtn.classList.toggle('text-white', Boolean(state.quran.repeatAyah));
+      }
+      if (nextSurahBtn) {
+        const autoOn = Boolean(state.quran.autoNextSurah);
+        nextSurahBtn.classList.toggle('border-emerald-300/45', autoOn);
+        nextSurahBtn.classList.toggle('bg-emerald-400/20', autoOn);
+        nextSurahBtn.classList.toggle('text-white', autoOn);
+        nextSurahBtn.classList.toggle('border-white/18', !autoOn);
+        nextSurahBtn.classList.toggle('bg-white/[0.06]', !autoOn);
+        nextSurahBtn.classList.toggle('text-emerald-100/75', !autoOn);
+      }
+      if (statusEl) {
+        statusEl.textContent = customStatus || `Чтец: ${getReciterDisplayName(state.quran.reciter)} • Естественные паузы чтеца`;
+      }
+    }
+
+    function renderSurahReaderCard() {
+      const meta = ALL_114_SURAHS.find(s => s.n === state.quran.selectedSurahNum) || ALL_114_SURAHS[0];
+      if (!LIVE_SURAH_CACHE[meta.n]) {
+        fetchLiveSurahAyahs(meta.n);
+      }
+      const ayahs = buildSequentialAyahsForSurah(meta);
+
+      const metaEl = document.getElementById('reader-surah-meta');
+      const titleEl = document.getElementById('reader-surah-title');
+      const arNameEl = document.getElementById('reader-surah-arabic-name');
+      const fontLabel = document.getElementById('quran-font-label');
+      const ayahsContainer = document.getElementById('quran-ayahs-container');
+
+      if (metaEl) metaEl.textContent = `Сура ${meta.n} • ${meta.place} • ${meta.ayahs} аятов`;
+      if (titleEl) titleEl.textContent = meta.ru;
+      if (arNameEl) arNameEl.textContent = meta.ar;
+      if (fontLabel) fontLabel.textContent = `${state.quran.fontScale || 100}%`;
+
+      document.querySelectorAll('.qmode-btn').forEach(btn => {
+        const mode = btn.getAttribute('data-qmode');
+        const active = Boolean(state.quran.display && state.quran.display[mode]);
+        btn.classList.toggle('border-white/25', active);
+        btn.classList.toggle('bg-white/15', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('border-white/15', !active);
+        btn.classList.toggle('bg-white/[0.04]', !active);
+        btn.classList.toggle('text-emerald-100/75', !active);
+      });
+
+      updateSurahAudioUi();
+
+      if (!ayahsContainer) return;
+      const scale = (state.quran.fontScale || 100) / 100;
+      const arabicFontPx = Math.round(25 * scale);
+      const bodyFontPx = Math.round(14 * scale);
+
+      ayahsContainer.innerHTML = '';
+
+      if (state.quran.display.arabic) {
+        const arabicStream = document.createElement('div');
+        arabicStream.dir = 'rtl';
+        arabicStream.className = 'font-arabic text-right leading-[2.35] text-white';
+        arabicStream.style.fontSize = `${arabicFontPx}px`;
+
+        ayahs.forEach((ayah, idx) => {
+          const isCurrentAudio = surahAudioState.playing && surahAudioState.ayahIndex === idx;
+          const span = document.createElement('span');
+          span.setAttribute('role', 'button');
+          span.tabIndex = 0;
+          span.title = `Слушать аят ${meta.n}:${ayah.num}`;
+          span.className = `cursor-pointer rounded-xl px-1 transition ${
+            isCurrentAudio
+              ? 'bg-emerald-400/25 text-emerald-100 underline decoration-emerald-300 decoration-2 underline-offset-8'
+              : 'hover:bg-white/[0.06]'
+          }`;
+          span.onclick = () => playAyahAtIndex(idx);
+          span.onkeydown = (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              playAyahAtIndex(idx);
+            }
+          };
+
+          const marker = document.createElement('span');
+          marker.className = 'mx-1.5 inline-flex h-6 min-w-[1.5rem] items-center justify-center rounded-full border border-amber-300/45 bg-amber-400/15 px-1.5 align-middle font-sans text-[11px] font-bold text-amber-200';
+          marker.textContent = String(ayah.num);
+
+          span.appendChild(document.createTextNode(ayah.ar));
+          span.appendChild(marker);
+          arabicStream.appendChild(span);
+        });
+
+        ayahsContainer.appendChild(arabicStream);
+      }
+
+      if (state.quran.display.transcription) {
+        const transcriptStream = document.createElement('div');
+        transcriptStream.setAttribute('data-transcription-stream', 'true');
+        transcriptStream.className = 'border-t border-white/10 pt-3 leading-relaxed text-teal-200';
+        transcriptStream.style.fontSize = `${Math.max(12, bodyFontPx)}px`;
+
+        ayahs.forEach((ayah, idx) => {
+          const isCurrentAudio = surahAudioState.playing && surahAudioState.ayahIndex === idx;
+          const span = document.createElement('span');
+          span.setAttribute('role', 'button');
+          span.tabIndex = 0;
+          span.className = `cursor-pointer rounded px-1 transition ${
+            isCurrentAudio ? 'bg-emerald-400/20 text-white font-semibold' : 'hover:bg-white/[0.05]'
+          }`;
+          span.onclick = () => playAyahAtIndex(idx);
+          span.onkeydown = (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              playAyahAtIndex(idx);
+            }
+          };
+          const ruTranscriptText = ensureRussianTranscription(ayah);
+          span.innerHTML = `<strong class="text-amber-200/90">[${ayah.num}]</strong> ${escapeHtml(ruTranscriptText)} `;
+          transcriptStream.appendChild(span);
+        });
+
+        ayahsContainer.appendChild(transcriptStream);
+      }
+
+      if (state.quran.display.translit) {
+        const translitStream = document.createElement('div');
+        translitStream.className = 'border-t border-white/10 pt-3 italic leading-relaxed text-emerald-200/80';
+        translitStream.style.fontSize = `${Math.max(11, bodyFontPx - 1)}px`;
+
+        ayahs.forEach((ayah, idx) => {
+          const isCurrentAudio = surahAudioState.playing && surahAudioState.ayahIndex === idx;
+          const span = document.createElement('span');
+          span.className = `cursor-pointer rounded px-1 transition ${
+            isCurrentAudio ? 'bg-emerald-400/20 text-white' : 'hover:bg-white/[0.05]'
+          }`;
+          span.onclick = () => playAyahAtIndex(idx);
+          span.innerHTML = `<strong class="not-italic text-emerald-200/80">[${ayah.num}]</strong> ${escapeHtml(ayah.tr)} `;
+          translitStream.appendChild(span);
+        });
+
+        ayahsContainer.appendChild(translitStream);
+      }
+
+      if (state.quran.display.translation) {
+        const translationStream = document.createElement('div');
+        translationStream.className = 'border-t border-white/10 pt-3 leading-relaxed text-emerald-50/90';
+        translationStream.style.fontSize = `${bodyFontPx}px`;
+
+        ayahs.forEach((ayah, idx) => {
+          const isCurrentAudio = surahAudioState.playing && surahAudioState.ayahIndex === idx;
+          const span = document.createElement('span');
+          span.className = `cursor-pointer rounded px-1 transition ${
+            isCurrentAudio ? 'bg-emerald-400/20 text-white font-medium' : 'hover:bg-white/[0.05]'
+          }`;
+          span.onclick = () => playAyahAtIndex(idx);
+          span.innerHTML = `<strong class="text-emerald-200">[${ayah.num}]</strong> ${escapeHtml(ayah.ru)} `;
+          translationStream.appendChild(span);
+        });
+
+        ayahsContainer.appendChild(translationStream);
+      }
+    }
+
+    function renderQuranView() {
+      const listView = document.getElementById('quran-surah-list-view');
+      const readerView = document.getElementById('quran-surah-reader-view');
+      const isReader = state.quran.subview === 'reader';
+
+      if (listView) listView.classList.toggle('hidden', isReader);
+      if (readerView) readerView.classList.toggle('hidden', !isReader);
+
+      if (isReader) {
+        renderSurahReaderCard();
+      } else {
+        renderAll114SurahsList();
+      }
+    }
+
+    // ==================== AZKAR SECTION ====================
+    function switchAzkarCategory(cat) {
+      if (!AZKAR_DATA[cat]) return;
+      state.azkarCategory = cat;
+      saveState();
+      document.querySelectorAll('.azkar-cat-btn').forEach(btn => {
+        const active = btn.getAttribute('data-azkar-cat') === cat;
+        btn.classList.toggle('border-white/25', active);
+        btn.classList.toggle('bg-white/15', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('border-transparent', !active);
+        btn.classList.toggle('text-emerald-100/70', !active);
+      });
+      renderAzkarView();
+    }
+
+    function toggleAzkarAutoAdvance() {
+      state.azkarAutoAdvance = !state.azkarAutoAdvance;
+      saveState();
+      renderAzkarView();
+      showToast(state.azkarAutoAdvance ? 'Автопереход при завершении включён' : 'Автопереход выключен');
+    }
+
+    function incrementAzkarCount(itemId, target) {
+      const current = Number(state.azkarCounts[itemId] || 0);
+      if (current >= target) {
+        playCompletionChime();
+        triggerHapticFeedback('medium');
+        showToast('Уже выполнено');
+        return;
+      }
+      const next = current + 1;
+      state.azkarCounts[itemId] = next;
+      triggerHapticFeedback('light');
+
+      if (next >= target) {
+        playCompletionChime();
+        triggerHapticFeedback('heavy');
+        showToast('Цель достигнута');
+        if (state.azkarAutoAdvance) {
+          const items = AZKAR_DATA[state.azkarCategory] || [];
+          const idx = items.findIndex(x => x.id === itemId);
+          const nextItem = items[idx + 1];
+          if (nextItem) {
+            setTimeout(() => {
+              const el = document.getElementById(`azkar-card-${nextItem.id}`);
+              if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 220);
+          }
+        }
+      }
+      saveState();
+      renderAzkarView();
+    }
+
+    function resetCurrentAzkarCategory() {
+      const items = AZKAR_DATA[state.azkarCategory] || [];
+      items.forEach(item => {
+        state.azkarCounts[item.id] = 0;
+      });
+      saveState();
+      renderAzkarView();
+      showToast('Счётчики раздела сброшены');
+    }
+
+    function markAzkarDayCompleted() {
+      const cat = state.azkarCategory;
+      if (state.azkarDayCompleted[cat]) {
+        showToast('День уже засчитан в этом разделе');
+        return;
+      }
+      state.azkarDayCompleted[cat] = true;
+      state.user.points += 15;
+      state.user.weekPoints += 15;
+      state.user.streak += 1;
+      playCompletionChime();
+      triggerHapticFeedback('heavy');
+      saveState();
+      renderAll();
+      showToast('День засчитан (+15 очков и +1 день серии)');
+    }
+
+    function speakAzkarText(arText, title) {
+      playCompletionChime();
+      try {
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(arText);
+          utter.lang = 'ar-SA';
+          utter.rate = 0.9;
+          window.speechSynthesis.speak(utter);
+        }
+      } catch (err) {
+        // Ignore if unsupported
+      }
+      showToast(`Озвучка: ${title}`);
+    }
+
+    function renderAzkarView() {
+      const container = document.getElementById('azkar-items-container');
+      const autoBtn = document.getElementById('btn-auto-advance-azkar');
+      const dayBtn = document.getElementById('btn-mark-azkar-day');
+      if (!container) return;
+
+      document.querySelectorAll('.azkar-cat-btn').forEach(btn => {
+        const active = btn.getAttribute('data-azkar-cat') === state.azkarCategory;
+        btn.classList.toggle('border-white/25', active);
+        btn.classList.toggle('bg-white/15', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('border-transparent', !active);
+        btn.classList.toggle('text-emerald-100/70', !active);
+      });
+
+      if (autoBtn) {
+        autoBtn.textContent = `Автопереход: ${state.azkarAutoAdvance ? 'Вкл' : 'Выкл'}`;
+      }
+
+      const isCompletedToday = Boolean(state.azkarDayCompleted[state.azkarCategory]);
+      if (dayBtn) {
+        dayBtn.textContent = isCompletedToday ? 'День засчитан ✓' : 'День засчитан (+15)';
+      }
+
+      const items = AZKAR_DATA[state.azkarCategory] || [];
+      container.innerHTML = '';
+
+      items.forEach(item => {
+        const count = Number(state.azkarCounts[item.id] || 0);
+        const done = count >= item.target;
+        const pct = Math.min(100, Math.round((count / Math.max(1, item.target)) * 100));
+
+        const card = document.createElement('div');
+        card.id = `azkar-card-${item.id}`;
+        card.className = `liquid-glass rounded-3xl p-4 sm:p-5 space-y-3 transition ${
+          done ? 'border-emerald-300/45' : ''
+        }`;
+
+        const safeTitleJson = JSON.stringify(item.title);
+        const safeArJson = JSON.stringify(item.ar);
+
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-2">
+            <h3 class="text-sm font-bold text-white">${escapeHtml(item.title)}</h3>
+            <button
+              type="button"
+              onclick='speakAzkarText(${safeArJson}, ${safeTitleJson})'
+              class="shrink-0 rounded-xl border border-white/20 bg-white/[0.06] px-2.5 py-1 text-xs font-semibold text-emerald-200 hover:bg-white/15"
+            >
+              &#128266; Аудио
+            </button>
+          </div>
+
+          <div dir="rtl" class="font-arabic text-right text-xl leading-loose text-white">
+            ${escapeHtml(item.ar)}
+          </div>
+
+          <div class="text-xs italic text-emerald-200/80">
+            ${escapeHtml(item.tr)}
+          </div>
+
+          <div class="text-xs leading-relaxed text-emerald-50/90">
+            ${escapeHtml(item.ru)}
+          </div>
+
+          <div class="h-1.5 w-full overflow-hidden rounded-full bg-white/[0.06]">
+            <div class="h-full rounded-full bg-gradient-to-r from-emerald-300 to-teal-200 transition-all duration-300" style="width:${pct}%;"></div>
+          </div>
+
+          <button
+            type="button"
+            onclick="incrementAzkarCount('${item.id}', ${item.target})"
+            class="flex w-full items-center justify-between rounded-2xl border px-4 py-3 text-xs font-bold transition active:scale-[0.98] ${
+              done
+                ? 'border-emerald-300/50 bg-emerald-400/20 text-white'
+                : 'border-white/22 bg-white/[0.07] text-white hover:bg-white/15'
+            }"
+          >
+            <span>${done ? 'Выполнено ✓' : 'Нажмите для счёта'}</span>
+            <span class="rounded-xl border border-white/20 bg-white/10 px-3 py-1 text-sm font-bold text-amber-200">
+              ${count} / ${item.target}
+            </span>
+          </button>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    // ==================== FRIDAY SECTION (STRICT FRIDAY-ONLY + LIVE TIMER) ====================
+    function toggleFridayTask(taskId) {
+      if (!isFridayUnlocked()) {
+        showToast('Раздел «Пятница» открывается только в пятницу');
+        return;
+      }
+      const task = state.fridayTasks.find(t => t.id === taskId);
+      if (!task) return;
+      task.done = !task.done;
+      const delta = task.done ? task.points : -task.points;
+      state.user.points = Math.max(0, state.user.points + delta);
+      state.user.weekPoints = Math.max(0, state.user.weekPoints + delta);
+      triggerHapticFeedback('light');
+      saveState();
+      renderAll();
+      showToast(task.done ? `Отмечено (+${task.points} очков)` : 'Отметка снята');
+    }
+
+    function copyFridayReminder() {
+      const fullText = `${FRIDAY_REMINDER.title}: ${FRIDAY_REMINDER.text} (${FRIDAY_REMINDER.reference})`;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(fullText).catch(() => {});
+        }
+        const temp = document.createElement('textarea');
+        temp.value = fullText;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+        showToast('Пятничное напоминание скопировано');
+      } catch (err) {
+        showToast('Напоминание готово');
+      }
+    }
+
+    function renderHomeFridayCard() {
+      const card = document.getElementById('home-friday-card');
+      if (!card) return;
+      const timerInfo = getFridayLiveTimerInfo();
+      const doneCount = state.fridayTasks.filter(t => t.done).length;
+
+      card.innerHTML = `
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-amber-200/85">Пятница • Джума</span>
+            <h3 class="mt-0.5 text-sm font-bold text-white">${escapeHtml(timerInfo.statusSummary)}</h3>
+          </div>
+          <button
+            type="button"
+            onclick="switchTab('friday')"
+            class="rounded-xl border border-white/20 bg-white/[0.08] px-3 py-1.5 text-xs font-semibold text-white hover:bg-white/15"
+          >
+            Открыть
+          </button>
+        </div>
+        <div class="mt-2.5 flex items-center justify-between rounded-2xl border border-white/12 bg-white/[0.025] px-3 py-2 text-xs">
+          <span class="text-emerald-100/75">${escapeHtml(timerInfo.label)}</span>
+          <span data-friday-countdown class="font-mono font-bold text-amber-200">${escapeHtml(timerInfo.countdown)}</span>
+        </div>
+        <p class="mt-2 text-xs text-emerald-100/75">
+          Чек-лист: <strong class="text-white">${doneCount} / ${state.fridayTasks.length}</strong> • Время: <span data-friday-clock class="font-mono text-white">${escapeHtml(timerInfo.liveClock)}</span>
+        </p>
+      `;
+    }
+
+    function renderFridayView() {
+      const container = document.getElementById('friday-view-container');
+      if (!container) return;
+
+      const timerInfo = getFridayLiveTimerInfo();
+      const unlocked = timerInfo.unlocked;
+      const doneCount = state.fridayTasks.filter(t => t.done).length;
+
+      const timerBlockHtml = `
+        <div class="rounded-2xl border border-white/14 bg-white/[0.03] p-3.5 space-y-2">
+          <div class="flex items-center justify-between text-[11px] text-emerald-100/75">
+            <span>Текущее время</span>
+            <span data-friday-clock class="font-mono font-semibold text-white">${escapeHtml(timerInfo.liveClock)}</span>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-medium text-emerald-100/85">${escapeHtml(timerInfo.label)}</span>
+            <span data-friday-countdown class="rounded-xl border border-amber-300/35 bg-amber-400/15 px-3 py-1 font-mono text-sm font-bold text-amber-200">${escapeHtml(timerInfo.countdown)}</span>
+          </div>
+        </div>
+      `;
+
+      if (!unlocked) {
+        container.innerHTML = `
+          <div class="liquid-glass rounded-3xl p-5 space-y-4">
+            <div>
+              <span class="rounded-full border border-amber-300/35 bg-amber-400/15 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-amber-200">
+                Доступ закрыт
+              </span>
+              <h2 class="mt-2 text-lg font-bold text-white">Раздел «Пятница» открывается только в пятницу</h2>
+              <p class="mt-1 text-xs leading-relaxed text-emerald-100/75">
+                Чек-лист Джума, чтение суры Аль-Кахф и пятничные дуа станут доступны с наступлением пятницы.
+              </p>
+            </div>
+            ${timerBlockHtml}
+          </div>
+        `;
+        return;
+      }
+
+      const tasksHtml = state.fridayTasks.map(task => `
+        <button
+          type="button"
+          onclick="toggleFridayTask('${task.id}')"
+          class="flex w-full items-center justify-between gap-3 rounded-2xl border p-3.5 text-left transition active:scale-[0.99] ${
+            task.done
+              ? 'border-emerald-300/45 bg-emerald-400/15 text-white'
+              : 'border-white/14 bg-white/[0.03] text-emerald-50 hover:bg-white/[0.07]'
+          }"
+        >
+          <div class="flex items-center gap-3 min-w-0">
+            <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-xl border ${
+              task.done ? 'border-emerald-300 bg-emerald-400/30 text-white' : 'border-white/25 bg-white/[0.04] text-transparent'
+            } text-xs font-bold">&#10003;</span>
+            <span class="text-xs font-semibold leading-snug ${task.done ? 'line-through text-emerald-100/75' : 'text-white'}">${escapeHtml(task.title)}</span>
+          </div>
+          <span class="shrink-0 rounded-xl border border-amber-300/30 bg-amber-400/15 px-2.5 py-1 text-[11px] font-bold text-amber-200">+${task.points}</span>
+        </button>
+      `).join('');
+
+      container.innerHTML = `
+        <div class="liquid-glass rounded-3xl p-4 sm:p-5 space-y-3">
+          <div>
+            <h2 class="text-lg font-bold text-white">Пятница (Джума)</h2>
+            <p class="text-xs text-emerald-100/70">Чек-лист дня: ${doneCount} из ${state.fridayTasks.length}</p>
+          </div>
+
+          ${timerBlockHtml}
+
+          <div data-friday-task-list="true" class="space-y-2">
+            ${tasksHtml}
+          </div>
+        </div>
+
+        <div class="liquid-glass rounded-3xl p-4 sm:p-5 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-sm font-bold text-white">${escapeHtml(FRIDAY_REMINDER.title)}</h3>
+            <button
+              type="button"
+              onclick="copyFridayReminder()"
+              class="rounded-xl border border-white/20 bg-white/[0.08] px-3 py-1.5 text-xs font-semibold text-white hover:bg-white/15"
+            >
+              Копировать
+            </button>
+          </div>
+          <p class="text-xs leading-relaxed text-emerald-50/90">${escapeHtml(FRIDAY_REMINDER.text)}</p>
+          <div class="text-[11px] text-emerald-200/70">${escapeHtml(FRIDAY_REMINDER.reference)}</div>
+        </div>
+      `;
+    }
+
+    function updateFridayLiveTimers() {
+      const info = getFridayLiveTimerInfo();
+      const wasUnlocked = Boolean(document.querySelector('#friday-view-container [data-friday-task-list]'));
+      document.querySelectorAll('[data-friday-countdown]').forEach(el => {
+        el.textContent = info.countdown;
+      });
+      document.querySelectorAll('[data-friday-clock]').forEach(el => {
+        el.textContent = info.liveClock;
+      });
+      if (info.unlocked !== wasUnlocked && state.activeTab === 'friday') {
+        renderFridayView();
+      }
+    }
+
+    // ==================== RATING & TELEGRAM BINDING ====================
+    function setRatingFilter(filterKey) {
+      state.ratingFilter = filterKey;
+      saveState();
+      document.querySelectorAll('.rating-filter-btn').forEach(btn => {
+        const active = btn.getAttribute('data-filter') === filterKey;
+        btn.classList.toggle('border-white/25', active);
+        btn.classList.toggle('bg-white/15', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('border-transparent', !active);
+        btn.classList.toggle('text-emerald-100/70', !active);
+      });
+      renderRatingView();
+    }
+
+    function togglePointsRules() {
+      state.showPointsRules = !state.showPointsRules;
+      saveState();
+      const body = document.getElementById('points-rules-body');
+      const chev = document.getElementById('points-rules-chevron');
+      if (body) body.classList.toggle('hidden', !state.showPointsRules);
+      if (chev) chev.textContent = state.showPointsRules ? 'Скрыть' : 'Показать';
+    }
+
+    function bindTelegramAccount() {
+      const input = document.getElementById('tg-handle-input');
+      const rawHandle = (input ? input.value : '').trim();
+      const cleanHandle = rawHandle
+        ? (rawHandle.startsWith('@') ? rawHandle : '@' + rawHandle)
+        : '@islanoor_member';
+      state.user.handle = cleanHandle;
+      state.user.tgLinked = true;
+      saveState();
+      renderAll();
+      showToast(`Telegram привязан: ${cleanHandle}`);
+    }
+
+    function unbindTelegramAccount() {
+      state.user.tgLinked = false;
+      saveState();
+      renderAll();
+      showToast('Привязка Telegram снята');
+    }
+
+    function renderRatingView() {
+      const badge = document.getElementById('tg-link-badge');
+      const subtext = document.getElementById('tg-link-subtext');
+      const controls = document.getElementById('tg-bind-controls');
+      const list = document.getElementById('leaderboard-list');
+      const rankBadge = document.getElementById('user-rank-badge');
+
+      if (badge) {
+        badge.textContent = state.user.tgLinked ? 'Привязан к Telegram' : 'Не привязан';
+        badge.className = state.user.tgLinked
+          ? 'rounded-full border border-emerald-300/35 bg-emerald-400/15 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-200'
+          : 'rounded-full border border-amber-300/35 bg-amber-400/15 px-2.5 py-0.5 text-[11px] font-semibold text-amber-200';
+      }
+
+      if (subtext) {
+        subtext.textContent = state.user.tgLinked
+          ? `Аккаунт ${state.user.handle} • ID ${state.user.tgId}`
+          : 'Привяжите Telegram, чтобы закрепить очки в рейтинге';
+      }
+
+      if (controls) {
+        controls.innerHTML = state.user.tgLinked
+          ? `<div class="flex items-center justify-between gap-2">
+              <span class="truncate text-xs font-medium text-emerald-100">Профиль: <strong class="text-white">${escapeHtml(state.user.handle)}</strong></span>
+              <button type="button" onclick="unbindTelegramAccount()" class="shrink-0 rounded-xl border border-white/20 bg-white/[0.06] px-3 py-1.5 text-xs font-semibold text-amber-200 hover:bg-white/15">Отвязать</button>
+            </div>`
+          : `<div class="flex gap-2">
+              <input id="tg-handle-input" type="text" value="${escapeHtml(state.user.handle)}" placeholder="@username" class="flex-1 rounded-xl border border-white/18 bg-white/[0.05] px-3 py-1.5 text-xs text-white focus:outline-none" />
+              <button type="button" onclick="bindTelegramAccount()" class="rounded-xl border border-emerald-300/40 bg-emerald-400/20 px-3 py-1.5 text-xs font-semibold text-white hover:bg-emerald-400/30">Привязать ТГ</button>
+            </div>`;
+      }
+
+      const meRow = {
+        id: 'me',
+        name: state.user.name,
+        handle: state.user.tgLinked ? state.user.handle : 'Без привязки ТГ',
+        tgLinked: state.user.tgLinked,
+        weekPoints: state.user.weekPoints,
+        allPoints: state.user.points,
+        streak: state.user.streak,
+        isMe: true
+      };
+
+      const scoreKey = state.ratingFilter === 'week' ? 'weekPoints' : 'allPoints';
+      const combined = [...COMMUNITY_PEERS, meRow].sort((a, b) => b[scoreKey] - a[scoreKey]);
+      const myIndex = combined.findIndex(item => item.isMe);
+      if (rankBadge) rankBadge.textContent = `#${myIndex + 1}`;
+
+      let rowsToShow = combined.map((item, idx) => ({ ...item, rank: idx + 1 }));
+      if (state.ratingFilter === 'around' && myIndex !== -1) {
+        const start = Math.max(0, myIndex - 2);
+        const end = Math.min(rowsToShow.length, myIndex + 3);
+        rowsToShow = rowsToShow.slice(start, end);
+      }
+
+      if (list) {
+        list.innerHTML = '';
+        rowsToShow.forEach(item => {
+          const card = document.createElement('div');
+          card.className = `flex items-center justify-between gap-3 rounded-2xl border px-4 py-3 ${
+            item.isMe
+              ? 'border-emerald-300/50 bg-emerald-400/15'
+              : 'liquid-glass-subtle border-white/12'
+          }`;
+          card.innerHTML = `
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-white/18 bg-white/[0.06] text-xs font-bold text-white">#${item.rank}</span>
+              <div class="min-w-0">
+                <div class="truncate text-sm font-semibold text-white">${escapeHtml(item.name)} ${item.isMe ? '<span class="text-[11px] text-emerald-200">(Вы)</span>' : ''}</div>
+                <div class="truncate text-[11px] text-emerald-100/65">${escapeHtml(item.handle)} • Серия ${item.streak} дн.</div>
+              </div>
+            </div>
+            <div class="shrink-0 text-right">
+              <div class="text-sm font-bold text-amber-200">${item[scoreKey]}</div>
+              <div class="text-[10px] text-emerald-100/60">очков</div>
+            </div>
+          `;
+          list.appendChild(card);
+        });
+      }
+
+      const rulesBody = document.getElementById('points-rules-body');
+      const rulesChev = document.getElementById('points-rules-chevron');
+      if (rulesBody) rulesBody.classList.toggle('hidden', !state.showPointsRules);
+      if (rulesChev) rulesChev.textContent = state.showPointsRules ? 'Скрыть' : 'Показать';
+    }
+
+    // ==================== PROFILE VIEW ====================
+    function saveProfileName() {
+      const input = document.getElementById('profile-name-input');
+      const val = (input ? input.value : '').trim();
+      if (!val) {
+        showToast('Введите имя участника');
+        return;
+      }
+      state.user.name = val;
+      saveState();
+      renderAll();
+      showToast('Имя профиля сохранено');
+    }
+
+    function renderProfileView() {
+      const initialsEl = document.getElementById('profile-initials');
+      const nameEl = document.getElementById('profile-name');
+      const handleEl = document.getElementById('profile-handle');
+      const tgStatusEl = document.getElementById('profile-tg-status');
+      const pointsEl = document.getElementById('profile-points');
+      const pagesEl = document.getElementById('profile-pages-read');
+      const streakEl = document.getElementById('profile-streak');
+      const inputEl = document.getElementById('profile-name-input');
+      const badgesEl = document.getElementById('profile-badges');
+
+      const words = (state.user.name || 'IN').trim().split(/\s+/);
+      const initials = words.length >= 2
+        ? (words[0][0] + words[1][0]).toUpperCase()
+        : (words[0].slice(0, 2) || 'IN').toUpperCase();
+
+      if (initialsEl) initialsEl.textContent = initials;
+      if (nameEl) nameEl.textContent = state.user.name;
+      if (handleEl) handleEl.textContent = `${state.user.handle} • ID: ${state.user.tgId}`;
+      if (tgStatusEl) tgStatusEl.textContent = state.user.tgLinked ? 'Telegram привязан' : 'Telegram не привязан';
+      if (pointsEl) pointsEl.textContent = String(state.user.points);
+      if (pagesEl) pagesEl.textContent = String(state.quran.totalPagesRead);
+      if (streakEl) streakEl.textContent = `${state.user.streak} дн.`;
+      if (inputEl && document.activeElement !== inputEl) inputEl.value = state.user.name;
+
+      if (badgesEl) {
+        const badges = [];
+        if (state.user.tgLinked) badges.push('TG Профиль');
+        if (state.quran.totalPagesRead >= 10) badges.push('Чтец Корана');
+        if (state.user.streak >= 3) badges.push(`Серия ${state.user.streak} дн.`);
+        badgesEl.innerHTML = badges.map(b => `
+          <span class="rounded-full border border-white/18 bg-white/[0.06] px-2.5 py-1 text-[11px] font-semibold text-emerald-100">
+            ${escapeHtml(b)}
+          </span>
+        `).join('');
+      }
+    }
+
+    // ==================== MASTER RENDER ====================
+    function renderAll() {
+      applyThemeAndGlass();
+      renderHomeView();
+      renderQuranView();
+      renderAzkarView();
+      renderFridayView();
+      renderRatingView();
+      renderProfileView();
+      requestAnimationFrame(updateDockSlider);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      switchTab(state.activeTab || 'home');
+      setRatingFilter(state.ratingFilter || 'all');
+      renderAll();
+      setInterval(updateFridayLiveTimers, 1000);
+    });
+
+    window.addEventListener('resize', () => {
+      updateDockSlider();
+    });
+  </script>
+</body>
+</html>
